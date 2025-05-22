@@ -1,0 +1,31 @@
+import {BrowserRouter, Routes, Route} from 'react-router-dom'
+import AdminLogin from './ADMIN/AdminLogin/AdminLogin'
+import UserPage from './USERS/UserPage/UserPage'
+import Admin from './ADMIN/AdminPage/Admin'
+import ManageMatch from './ADMIN/ComponentsAdmin/RankTour/ManageMatch'
+import ResultMatch from './ADMIN/ComponentsAdmin/RankTour/ResultMatch'
+import StatsMatch from './ADMIN/ComponentsAdmin/tournois'
+import AdminRegister from './ADMIN/AdminLogin/AdminRegister'
+
+function App(){
+
+    return <>
+        <BrowserRouter>
+            <div className='min-h-screen '>
+                {/*POUR LES ADMINISTRATEURS */}
+                    <Routes>
+                        <Route path='/*' element={<UserPage />}/>
+                        <Route path='/adminLogin' element={<AdminLogin />}/>
+                        <Route path='/admin/page/' element={<Admin />}>
+                            <Route path='/admin/page/creation' element={<ManageMatch />}/>
+                            <Route path='/admin/page/resultats' element={<ResultMatch />}/>
+                            <Route path='/admin/page/stats' element={<StatsMatch />}/>
+                        </Route>
+                        <Route path='/admin/register' element={<AdminRegister />}/>
+                    </Routes>
+            </div>
+        </BrowserRouter>
+    </>
+
+}
+export default App

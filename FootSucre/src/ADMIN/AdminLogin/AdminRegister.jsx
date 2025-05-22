@@ -1,0 +1,41 @@
+import axios from 'axios'
+import React, { useEffect, useState } from 'react'
+import { Navigate, useNavigate } from 'react-router-dom'
+
+export default function AdminRegister() {
+
+    const [registerInfo, setRegisterInfo] = useState({
+        username : '',
+        password : ''
+    })
+    const [registerStatus, setRegisterStatus] = useState(false)
+    const handleChange = (e) => {
+        setRegisterInfo(prev => ({...prev, [e.target.name] : e.target.value}))
+    }
+    const navigate = useNavigate()
+    const register = (e) => {
+        e.preventDefault()
+        try {
+            axios.post('http://localhost:5000/register', {username : registerInfo.username, password : registerInfo.password})
+            .then(res => setRegisterStatus(res.data.status))
+            if(registerStatus === 'success'){
+                navigate('/adminLoggin')
+            }else{
+                return
+            }
+        } catch (error) {
+            console.log('Erreur lors de l\'enregistrement de l\'admin')
+        }
+    }
+    
+    console.log(registerInfo.username, registerInfo.password)
+
+    return (
+        <div className='w-full h-screen bg-zinc-900 flex flex-col justify-center items-center gap-3'>
+            <input className='block px-3 w-[300px] h-10 border-b bg-transparent' name='username' onChange={handleChange} type="text" placeholder='Username'/>
+            <input className='block px-3 w-[300px] h-10 border-b bg-transparent' name='password' onChange={handleChange} type="password" placeholder='Password'/>
+            <button onClick={register}>Sign-in</button>
+            {registerStatus && <p className='text-lg font-semibold text-green-700'>{registerStatus}</p>}
+        </div>
+    )
+}

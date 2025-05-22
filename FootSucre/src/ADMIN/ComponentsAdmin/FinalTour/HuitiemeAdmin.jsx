@@ -1,0 +1,105 @@
+import axios from 'axios'
+import { useEffect, useState } from 'react'
+import ResultMatch from '../RankTour/ResultMatch'
+
+export default function HuitiemeAdmin() {
+
+  useEffect(() => {
+    try {
+      axios.get('http://localhost:5000/getMatchHuitieme')
+        .then(res => setMatchHuitieme(res.data))
+    } catch (error) {
+      console.log(error.message)
+    }
+  }, [])
+
+  const generateMatch = (e) => {
+    e.preventDefault()
+    try {
+      axios.post('http://localhost:5000/matchHuitieme').then(res => alert(res.data))
+    } catch (error) {
+      console.log(error)
+    }
+  }
+
+  const [matchHuitieme, setMatchHuitieme] = useState([])
+  useEffect(() => {
+    try {
+      axios.get('http://localhost:5000/getMatchHuitieme')
+        .then(res => setMatchHuitieme(res.data))
+    } catch (error) {
+      console.log(error.message)
+    }
+  }, [])
+  console.log(matchHuitieme)
+
+  const [endMatch, setEndMatch] = useState([])
+  useEffect(() => {
+    axios.get('http://localhost:5000/peutPasserAuQuart')
+      .then(res => setEndMatch(res.data))
+  }, [])
+  console.log(endMatch.length)
+  const passerAuQuart = () => {
+    if (endMatch.length == 0) {
+      try {
+        axios.put('http://localhost:5000/passerAuQuart').then(res => alert(res.data))
+        axios.post('http://localhost:5000/matchQuart')
+      } catch (error) {
+        console.log(error)
+      }
+    } else {
+      return alert('Les matchs de la huitième ne sont pas tous terminé')
+    }
+  }
+  const [date, setDate] = useState('')
+  const handleDate = (e) => {
+    setDate(e.target.value)
+  }
+  const afficherMatch = (match) => {
+    if (date != '') {
+      try {
+        axios.put(`http://localhost:5000/huitiemeDateMatch/${match.id_match}`, { date: date })
+      } catch (error) {
+        console.log(error)
+      }
+    } else {
+      alert('Il faut mettre la date du match')
+    }
+  }
+  const [IsMatchHuitieme, setIsmatchHuitieme] = useState([])
+  useEffect(() => {
+    try {
+      axios.get('http://localhost:5000/IsMatchHuitieme')
+        .then(res => setIsmatchHuitieme(res.data))
+    } catch (error) {
+      console.log(error)
+    }
+  }, [])
+  return (
+    <div className='admin h-screen'>
+      {matchHuitieme.length > 0 ?
+        matchHuitieme.map((match, index) => (
+          <div key={index} className='flex gap-5 mb-2 justify-center'>
+            <div className=' text-center rounded w-28 bg-green-900'>{match.equipe1}</div>
+            <div>vs</div>
+            <div className=' text-center rounded w-28 bg-green-900'>{match.equipe2}</div>
+            <div><input type="date" onChange={handleDate} /></div>
+            <div>
+              <button className={`text-red-400 font-bold bg-slate-600 px-2 rounded`} onClick={(e) => { e.preventDefault(); afficherMatch(match) }}>Afficher</button>
+            </div>
+            {console.log(match.id_match)}
+          </div>
+        )) :
+        (IsMatchHuitieme.length == 0) ?
+          <div className={`px-2 rounded bg-green-600`}>
+            <button onClick={generateMatch}>Generer les matchs</button>
+          </div>
+          : ''
+      }
+
+      <ResultMatch />
+
+      <button onClick={passerAuQuart}>Passer à la quart de finale</button>
+    </div>
+  )
+}
