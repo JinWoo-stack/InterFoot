@@ -33,7 +33,7 @@ export default function Matchcreé() {
                 <button className='text-red-600 font-bold bg-slate-900 px-2 rounded' onClick={(e) =>{e.preventDefault(); deleteMatch(v)}}>Annuler</button>
               </div>
           </div> 
-      )) : <div className='w-[200px] mx-auto text-center'>AUCUN MATCH CREER</div>} 
+      )) : <div className='w-[200px] mx-auto text-black font-semibold text-center'>AUCUN MATCH CREER</div>} 
     </div>
   )
 }

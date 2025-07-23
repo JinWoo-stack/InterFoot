@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { ArrowRightIcon,  } from '@heroicons/react/20/solid'
+import { ArrowRightIcon, } from '@heroicons/react/20/solid'
 import { StatEquip, Entete } from "./Phases/Classement"
 import { ScoreResultat } from "./Resultats"
 import axios from "axios"
@@ -68,14 +68,14 @@ export default function Home() {
                 <div className='mb-4 bg-white w-full polygon'>
                     <div className='flex flex-col justify-center items-center w-full h-full py-10'>
                         <img src="logo_transparent.png" alt="Logo ISPM" className='w-[100px] h-[80px] laptop:w-[160px] laptop:h-[130px] logo rounded-full' />
-                            <p className='text-[20px] laptop:text-[25px] text-gray-600 font-sans font-bold '>Bienvenue dans FootSucré</p>
-                        <p className='text-black text-sm laptop:text-lg font-semibold font-mono text-center w-[70%]'><span className="font-bold font-sans ">ISPM </span><span className='font-sans font-bold text-orange-500'>Clash</span>, une application de match de football de l'<span className="text-green-800 font-semibold">ISPM</span> ! Suivez les résultats, les équipes et ne manquez aucune action sur les compétitions</p>
+                        <p className='text-[20px] laptop:text-[25px] text-gray-600 font-sans font-bold '>Bienvenue dans <span className="font-bold">ISPM </span><span className='font-sans font-bold text-orange-500'>Clash</span></p>
+                        <p className='text-black text-sm laptop:text-lg font-semibold font-mono text-center w-[70%]'><span className="font-bold">ISPM </span><span className='font-sans font-bold text-orange-500'>Clash</span>, une application de match de football de l'<span className="text-green-800 font-semibold">ISPM</span> ! Suivez les résultats, les équipes et ne manquez aucune action sur les compétitions</p>
                     </div>
                 </div>
             </div>
-            {tournois.length > 0 ?
+            {(tournois.length > 0) ?
                 <>
-                    {phase === 'classement' &&
+                    {(phase === 'classement' && bestRank.length > 3) &&
                         (<div className="mt-14 mb-7 bestEquip overflow-x-auto ">
                             <p className="laptop:w-[600px] w-auto text-[15px] mx-auto bg-radial-title text-center mb-8 text-gray-900 laptop:text-[19px] font-sans font-semibold bg-white/55">Les trois premières équipes du classement</p>
                             <div className="laptop:mx-[10px] pb-5 min-w-[400px]">
@@ -91,7 +91,7 @@ export default function Home() {
                         </div>)}
                     {match.length > 0 &&
                         match.map((match, index) => (
-                            <div key={index} className="mt-10 laptop:shadow-[10px_15px_30px_-15px_rgba(255,255,255,.8)] flex flex-col justify-center items-center w-full laptop:w-1/2 h-[150px] mx-auto laptop:rounded-xl bg-gray-600">
+                            <div key={index} className="mt-10 flex flex-col justify-center items-center w-full laptop:w-1/2 h-[150px] mx-auto laptop:rounded-xl bg-gray-600">
                                 <h1 className="text-[15px] laptop:text-2xl font-semibold mb-5 underline">Prochain match</h1>
                                 <div className="flex gap-10 justify-center items-center rounded py-1 bg-gray-900 px-4">
                                     <div className="font-bold text-sm">{match.date_match.split('T')[0]}</div>
@@ -101,22 +101,32 @@ export default function Home() {
                                 </div>
                             </div>))
                     }
-                    {result.length > 0 && 
+                    {result.length > 0 &&
                         <>
                             <div className="my-12">
                                 <p className="laptop:w-[600px] w-auto text-[15px] mx-auto text-center mb-5 text-white laptop:text-2xl font-sans font-semibold underline">Precedent(s) match(s)</p>
                                 <table className="w-full border">
-                                    <thead>
-                                        <th className="text-sm py-2 tablet:text-lg bg-gray-700">Date</th>
-                                        <th className="text-sm py-2 tablet:text-lg bg-gray-700">Equipe1</th>
-                                        <th className="text-sm py-2 tablet:text-lg bg-gray-700">Scores</th>
-                                        <th className="text-sm py-2 tablet:text-lg bg-gray-700">Equipe2</th>
+                                    <thead className="bg-blue-950">
+                                        <th className="text-sm py-2 tablet:text-lg">Phase</th>
+                                        <th className="text-sm py-2 tablet:text-lg">Date</th>
+                                        <th className="text-sm py-2 tablet:text-lg">Equipe1</th>
+                                        <th className="text-sm py-2 tablet:text-lg">Scores</th>
+                                        <th className="text-sm py-2 tablet:text-lg">Equipe2</th>
                                     </thead>
                                     <tbody>
-                                    {lastResult.map((v, i) => (
-                                        <ScoreResultat key={i} date={v.date_match.split('T')[0]} equipe1={v.equipe1} equipe2={v.equipe2} scoreEquipe1={v.score1} scoreEquipe2={v.score2} buteurs={v.buteur}/>
-                                    ))}
-                                        </tbody>
+                                        {lastResult.map((v, i) => (
+                                            <ScoreResultat
+                                                className={`${i % 2 === 0 ? 'bg-gray-500' : 'bg-gray-600'} my-1 border-b border-x-2`}
+                                                key={i}
+                                                phase={v.phases.toUpperCase()}
+                                                date={v.date_match.split('T')[0]}
+                                                equipe1={v.equipe1}
+                                                equipe2={v.equipe2}
+                                                scoreEquipe1={v.score1}
+                                                scoreEquipe2={v.score2}
+                                                buteurs={v.buteur} />
+                                        ))}
+                                    </tbody>
                                 </table>
                             </div>
                         </>

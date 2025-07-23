@@ -10,7 +10,7 @@ export default function QualifiedTeam({huitiemeTeam, equipe}) {
             huitiemeTeam.gagnantTeam.map((team, index) => {
               const estPerdant = huitiemeTeam.perdantTeam.some((perdant) => perdant.nom_equipe === team.nom_equipe)
               const participant = equipe.some((equipe) => equipe.equipe1 === team.nom_equipe || equipe.equipe2 === team.nom_equipe)
-              return <li className={`text-center font-bold text-sm laptop:text-xl ${estPerdant ? 'text-red-500 line-through font-semibold' : 'text-black'} ${participant ? 'rounded bg-gray-400' : ''} `} key={index}>{team.nom_equipe}</li>
+              return <li className={`text-center font-semibold font-mono text-sm laptop:text-xl ${estPerdant ? 'text-red-500 line-through font-semibold' : 'text-white'} ${participant ? 'rounded bg-gray-400' : ''} `} key={index}>{team.nom_equipe}</li>
             })
           }
         </ul>

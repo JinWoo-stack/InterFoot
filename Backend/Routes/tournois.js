@@ -2,7 +2,7 @@ import express from 'express'
 import mysql2 from 'mysql2'
 import { connection } from '../server.js'
 
-export const routerTournois = express.Router()
+export const routerTournois = express.Router() 
 routerTournois.post('/tournois', (req, res) => {
     const q = `INSERT INTO tournois (date_debut) VALUES (?);`
     const date = [req.body.debut]
@@ -75,6 +75,20 @@ routerPhaseTournois.get('/getPhaseTournois', (req, res) => {
             return res.send('classement')
         } else {
             return res.status(200).send(result[0].phases)
+        }
+    }) 
+})
+
+export const routerTournoiEncoursExist = express.Router()
+routerTournoiEncoursExist.get('/getTournoiEnCours', (req, res) => {
+    connection.query(`SELECT * FROM tournois WHERE status = 'en cours'`, (err, result) => {
+        if(err){
+            console.log(err)
+        }
+        if(result.length > 0){
+            return res.status(200).send('ok')
+        } else {
+            return res.status(200).send('Aucun tournoi en cours!')
         }
     }) 
 })

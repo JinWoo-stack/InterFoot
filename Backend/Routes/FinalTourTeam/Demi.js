@@ -13,7 +13,7 @@ routerMatchDemi.post('/matchDemi', (req, res) => {
                     return res.status(500).send('Erreur base de donnée')
                 } else {
                     let demiTeam = []
-                    for (let i = 0; i < gagnant.length; i++) {
+                    for (let i = 0; i < gagnant.length; i++) { 
                         demiTeam.push(gagnant[i].gagnant)
                     }
                     const insertMatchQuart = `INSERT INTO matchs(id_equipe1, id_equipe2, tournoi_id, phases) VALUES (?);`
@@ -21,7 +21,7 @@ routerMatchDemi.post('/matchDemi', (req, res) => {
                     for (let i = 0; demiTeam.length > i; i += 2) {
                         const value = [
                             demiTeam[i],
-                            demiTeam[i + 1],
+                            demiTeam[i + 1], 
                             tournoi_id[0].tournoi_id,
                             'demi'
                         ]

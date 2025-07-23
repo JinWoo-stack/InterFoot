@@ -8,24 +8,23 @@ import StatsMatch from './ADMIN/ComponentsAdmin/tournois'
 import AdminRegister from './ADMIN/AdminLogin/AdminRegister'
 
 function App(){
-
     return <>
         <BrowserRouter>
             <div className='min-h-screen '>
-                {/*POUR LES ADMINISTRATEURS */}
                     <Routes>
+                        {/*POUR LES UTILISATEURS SIMPLES(Par defaut) */}
                         <Route path='/*' element={<UserPage />}/>
+                        {/*POUR LES ADMINISTRATEURS */}
                         <Route path='/adminLogin' element={<AdminLogin />}/>
                         <Route path='/admin/page/' element={<Admin />}>
                             <Route path='/admin/page/creation' element={<ManageMatch />}/>
                             <Route path='/admin/page/resultats' element={<ResultMatch />}/>
                             <Route path='/admin/page/stats' element={<StatsMatch />}/>
+                            <Route path='/admin/page/register' element={<AdminRegister />}/>
                         </Route>
-                        <Route path='/admin/register' element={<AdminRegister />}/>
                     </Routes>
             </div>
         </BrowserRouter>
     </>
-
 }
 export default App

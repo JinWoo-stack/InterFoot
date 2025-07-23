@@ -20,7 +20,7 @@ export default function SearchBar() {
         if (e.target.value.length >= min_char) {
             setShowSuggest(true)
         } else if (e.target.value.length === 0) {
-            setShowSuggest(false)
+            setShowSuggest(false) 
         }
     }
     const [teamInfo, setTeamInfo] = useState({ matchsTerminer: [], matchsAVenir: [] })
@@ -89,8 +89,8 @@ export default function SearchBar() {
                 </ul>
             </div>
             {showInfoTeam &&
-                <div className="h-screen w-screen absolute z-20 top-0 left-0 right-0 flex items-center bg-black/20">
-                    <div className="relative w-[90%] px-0 laptop:w-[500px] py-10 h-auto bg-black rounded mx-auto">
+                <div className="h-screen w-screen absolute z-20 top-0 left-0 right-0 flex items-center bg-black/40">
+                    <div className="relative w-[90%] px-0 laptop:w-[500px] py-10 h-auto bg-black rounded-2xl mx-auto border-gray-500 border info-team">
                         <span onClick={() => setShowInfoTeam(false)} className="absolute top-1 right-1 cursor-pointer"><XCircleIcon className="w-6 h-6 text-white" /></span>
                         <h1 className="text-2xl text-center font-bold ">{nomEquipe.toUpperCase()}</h1>
                         {(teamInfo.matchsTerminer.length === 0 && teamInfo.matchsAVenir.length === 0) &&
@@ -139,14 +139,14 @@ export default function SearchBar() {
                                         {teamInfo.matchsTerminer.map((match, index) => (
                                             <>
                                                 <tr key={index} className=" bg-gray-700 ">
-                                                    <td className="rounded-tl-lg rounded-bl-lg py-2 text-center text-sm laptop:text-lg text-gray-950 font-semibold">{match.date_match.split('T')[0]}</td>
-                                                    <td className="py-2 text-center text-sm laptop:text-lg">{match.equipe1}</td>
-                                                    <td className="py-2 flex justify-center gap-2">
+                                                    <td className="rounded-tl-lg rounded-bl-lg py-1 text-center text-sm laptop:text-lg text-gray-950 font-semibold">{match.date_match.split('T')[0]}</td>
+                                                    <td className="py-1 text-center text-sm laptop:text-lg">{match.equipe1}</td>
+                                                    <td className="py-1 flex justify-center gap-2">
                                                         <p className="text-sm laptop:text-lg">{match.scrore_equipe1}</p>
                                                         <p className="text-sm laptop:text-lg">-</p>
                                                         <p className="text-sm laptop:text-lg">{match.scrore_equipe2}</p>
                                                     </td>
-                                                    <td className="rounded-tr-lg rounded-br-lg py-2 text-center text-sm laptop:text-lg">{match.equipe2}</td>
+                                                    <td className="rounded-tr-lg rounded-br-lg py-1 text-center text-sm laptop:text-lg">{match.equipe2}</td>
                                                 </tr>
                                                 <tr className="h-1"></tr>
                                             </>
@@ -168,9 +168,9 @@ export default function SearchBar() {
                                     <tbody>
                                         {teamInfo.matchsAVenir.map((match, index) => (
                                             <tr key={index} className="bg-gray-700 border-y border-black">
-                                                <td className="rounded-tl-lg rounded-bl-lg py-2 text-center text-sm laptop:text-lg text-gray-950 font-semibold">{match.date_match.split('T')[0]}</td>
-                                                <td className="py-2 text-center text-sm laptop:text-lg">{match.equipe1}</td>
-                                                <td className="rounded-tr-lg rounded-br-lg py-2 text-center text-sm laptop:text-lg">{match.equipe2}</td>
+                                                <td className="rounded-tl-lg rounded-bl-lg py-1 text-center text-sm laptop:text-lg text-gray-950 font-semibold">{match.date_match.split('T')[0]}</td>
+                                                <td className="py-1 text-center text-sm laptop:text-lg">{match.equipe1}</td>
+                                                <td className="rounded-tr-lg rounded-br-lg py-1 text-center text-sm laptop:text-lg">{match.equipe2}</td>
                                             </tr>
                                         ))
                                         }

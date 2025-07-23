@@ -31,8 +31,8 @@ export default function Classement(){
     
     return <>
         <div className="min-h-screen my-4 max-w-[870px] overflow-x-auto bg-black ml-[10px] autoMarge:mx-auto rounded">
-            <h1 className="font-bold text-center py-[20px] bg-red-800 mb-4 text-lg">CLASSEMENTS GENERALS</h1>
             <div className="pb-5 min-w-[770px]"> 
+            <h1 className="font-bold text-center py-[20px] bg-red-800 overflow-x-auto mb-4 text-lg">CLASSEMENTS GENERALS</h1>
             <table className="mx-auto overflow-x-auto ">
                 {rankStats.length > 0 ?  
                 <>

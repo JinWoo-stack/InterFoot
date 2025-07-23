@@ -30,7 +30,7 @@ routerGetHuitiemeTeam.get('/huitiemeTeam', (req, res) => {
                 if (err) {
                     return res.status(500).send('Erreur bases de données')
                 } else {
-                    const queryPerdant = `SELECT e.nom_equipe, m.scrore_equipe1 as score1, m.scrore_equipe2 as score2 FROM equipes e JOIN equipe_participante ep ON e.id_equipe = ep.equipe_id JOIN matchs m ON e.id_equipe = m.perdant OR e.id_equipe = m.perdant_tab WHERE ep.est_qualifie = TRUE AND ep.tournoi_id = ?;`
+                    const queryPerdant = `SELECT e.nom_equipe, m.scrore_equipe1 as score1, m.scrore_equipe2 as score2 FROM equipes e JOIN equipe_participante ep ON e.id_equipe = ep.equipe_id JOIN matchs m ON e.id_equipe = m.perdant OR e.id_equipe = m.perdant_tab WHERE ep.est_qualifie = TRUE AND m.tournoi_id = ?;`
                     connection.query(queryPerdant, [tournoi_id[0].tournoi_id], (err, perdantTeam) => {
                         if (err) {
                             return res.status(500).send('Erreur bases de données')
@@ -43,16 +43,15 @@ routerGetHuitiemeTeam.get('/huitiemeTeam', (req, res) => {
         }
     })
 })
-
+// Générer automatiquement les huitièmes
 export const routerMatchHuitieme = express.Router()
-
 routerMatchHuitieme.post('/matchHuitieme', (req, res) => {
     connection.query('SELECT tournoi_id FROM tournois_id', (err, tournoi_id) => {
         if (err || !tournoi_id.length) {
             console.log('AUCUN TOURNOI EN COURS')
             return res.status(404).send('Aucun tournoi en cours')
         }
-
+        // Selectionner les équipes qualifiées
         const teamHuitiemeQuery = `
             SELECT equipe_id FROM interfoot.equipe_participante 
             WHERE est_qualifie = TRUE AND tournoi_id = ? ORDER BY id ASC;
@@ -61,14 +60,12 @@ routerMatchHuitieme.post('/matchHuitieme', (req, res) => {
             if (err) {
                 return res.status(500).send('Erreur lors de la sélection des équipes qualifiées')
             }
-
+            // Insertion des matchs dans la BD(sans date)
             const matchHuitiemeQuery = `
                 INSERT INTO matchs (id_equipe1, id_equipe2, tournoi_id, phases) 
                 VALUE (?)
             `
-
             const insertPromises = []
-
             for (let i = 0; i < equipe_id.length / 2; i++) {
                 const value = [
                     equipe_id[i].equipe_id,
@@ -83,7 +80,6 @@ routerMatchHuitieme.post('/matchHuitieme', (req, res) => {
                     })
                 }))
             }
-
             Promise.all(insertPromises)
                 .then(() => res.status(200).send('Matchs générés avec succès'))
                 .catch(err => res.status(500).send(`Erreur dans la base de données : ${err.message}`))
@@ -120,7 +116,7 @@ routerHuitiemeDateMatch.put('/huitiemeDateMatch/:id', (req, res) => {
         if (err) {
             return res.status(500).send({ error: 'Database error' })
         } else {
-            return res.status(200).send({ success: true })
+            return res.status(200).send('Match affiché')
         }
     })
 

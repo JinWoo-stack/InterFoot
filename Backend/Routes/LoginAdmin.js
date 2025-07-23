@@ -40,7 +40,7 @@ routerLogin.post('/adminPage', (req, res) => {
         }
         const checkHashedPassword = bcrypt.compareSync(password, results[0].password)
         if (!checkHashedPassword) {
-            return res.status(403).json({ error: 'Wrong username or password' })
+            return res.status(403).json({ error: 'Invalid username or password' })
         } else {
             const generateToken = jwt.sign({ username: username }, "IMPORTANT_SECRET")
             return res.status(200).json(generateToken)
@@ -64,4 +64,5 @@ export const routerAdminSecure = express.Router()
 routerAdminSecure.get('/adminSecure', verifyToken, (req, res) => {
     res.send('Bienvenue Admin')
 }) 
+
 

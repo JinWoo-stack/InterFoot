@@ -31,11 +31,15 @@ export default function AdminRegister() {
     console.log(registerInfo.username, registerInfo.password)
 
     return (
-        <div className='w-full h-screen bg-zinc-900 flex flex-col justify-center items-center gap-3'>
-            <input className='block px-3 w-[300px] h-10 border-b bg-transparent' name='username' onChange={handleChange} type="text" placeholder='Username'/>
-            <input className='block px-3 w-[300px] h-10 border-b bg-transparent' name='password' onChange={handleChange} type="password" placeholder='Password'/>
-            <button onClick={register}>Sign-in</button>
-            {registerStatus && <p className='text-lg font-semibold text-green-700'>{registerStatus}</p>}
+        <div className='absolute top-0 bottom-0 w-full h-screen bg-zinc-900 flex flex-col justify-center items-center gap-3'>
+            <div className='flex flex-col gap-5 text-black justify-center items-center bg-white w-[500px] h-[300px] rounded-xl border'>
+                <p className='text-sm font-bold'>ENREGISTRER UN ADMIN</p>
+                <div><input className=' px-3 w-[300px] h-10 border-b border-black bg-transparent text-black' name='username' onChange={handleChange} type="text" placeholder='Username'/></div>
+                <div><input className=' px-3 w-[300px] h-10 border-b border-black bg-transparent text-black' name='password' onChange={handleChange} type="password" placeholder='Password'/></div>
+                <div><button className='font-semibold' onClick={register}>Sign-in</button></div>
+                {registerStatus && <p className='text-lg font-semibold text-green-700'>{registerStatus}</p>}
+            </div>
+                <button onClick={() => navigate('/admin/page/creation')}>Revenir à la page Admin</button>
         </div>
     )
 }

@@ -1,6 +1,6 @@
 import { Outlet } from 'react-router-dom'
 import NavBarAdmin from '../NavBarAdmin/NavBarAdmin'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import axios from 'axios'
 import { useNavigate } from 'react-router-dom'
 import HuitiemeAdmin from '../ComponentsAdmin/FinalTour/HuitiemeAdmin'
@@ -36,49 +36,74 @@ export default function Admin() {
   }, [navigate])
   
 
-  const [phase, setPhase] = useState()
-  useEffect(() => {
-    try {
-      axios.get('http://localhost:5000/getPhaseTournois')
-        .then(res => setPhase(res.data))
-    } catch (error) {
-      console.log(error)
-    }
-  }, [])
-
+  
   const passerAuHuitieme = () => {
     try {
       axios.put('http://localhost:5000/equipe-qualifie').then(res => {
         if (res.data === 'OK') {
           axios.put('http://localhost:5000/passerAuHuitieme').then(res => alert(res.data))
+          location.reload()
         } else {
           alert(res.data)
         }
       }
-      )
-    } catch (error) {
-      console.log(error)
-    }
+    )
+  } catch (error) {
+    console.log(error)
   }
-console.log('first')
+}
+const [phase, setPhase] = useState()
+useEffect(() => {
+  try {
+    axios.get('http://localhost:5000/getPhaseTournois')
+      .then(res => setPhase(res.data))
+  } catch (error) {
+    console.log(error)
+  }
+}, [])
+
+/*Gère l'état du menu caché */
+const [open, setOpen] = useState(false)
+const restRef = useRef(null)
+
+const toggle = (e) => {
+    e.stopPropagation()
+    setOpen(open => !open)
+}
+//Ferme le menu si on click en dehors du menu
+const clickOutside = (event) => {
+    event.stopPropagation()
+    if (restRef.current && !restRef.current.contains(event.target)) {
+        setOpen(false)
+    }
+}
+useEffect(() => {
+    document.addEventListener('click', clickOutside)
+    return () => {
+        document.removeEventListener('click', clickOutside)
+    }
+}, [])
+
   return (
     <>
       {phase === 'classement' ?
-          <div className='admin min-h-screen'>
-            <NavBarAdmin />
-            <Outlet />
-            <div>
-              <button onClick={passerAuHuitieme}>Passer à la huitieme de finale</button>
+          <div className='admin min-h-screen flex relative'>
+            <NavBarAdmin restRef={restRef} toggle={toggle} open={open}/>
+            <div className='w-full'>
+              <Outlet />
+              <div className='w-full text-center pb-10'>
+                <button  className='px-4 py-1 bg-orange-600 rounded-lg hover:bg-orange-700 mt-4' onClick={passerAuHuitieme}>Passer à la huitieme de finale</button>
+              </div>
             </div>
           </div> :
           phase === 'huitieme' ?
             <HuitiemeAdmin /> :
-            phase === 'quart' ?
-              <QuartAdmin /> :
-              phase === 'demi' ?
-                <DemiAdmin /> :
-                phase === 'finale' ?
-                  <FinaleAdmin /> : undefined
+          phase === 'quart' ?
+            <QuartAdmin /> :
+          phase === 'demi' ?
+            <DemiAdmin /> :
+          phase === 'finale' ?
+            <FinaleAdmin /> : undefined
       }
     </>
   )

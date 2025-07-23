@@ -53,6 +53,43 @@ body{
     background: white;
     box-shadow: 5px 10px 15px  gray;
 }
+.info-team{
+    animation: .8s infoAnime ease-in-out;
+}
+.notif{
+    animation: .5s notif;
+}
+.rideau{
+    animation: .8s rideau;
+}
+@keyframes rideau {
+    from {
+        transform: translateX(-200px);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+@keyframes notif {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+@keyframes infoAnime {
+    from {
+        opacity: 0;
+        transform: translateY(-80px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
 @keyframes mipoitra {
     from {
         opacity: 0;

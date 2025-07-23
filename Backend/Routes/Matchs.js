@@ -137,9 +137,11 @@ routerMatchFini.put('/matchHuitiemeTerminer', (req, res) => {
                     perdant_tab = id_equipe[0].id_equipe1
                 }
             }
-            
-            const q2 = 'UPDATE matchs SET scrore_equipe1 = ?, scrore_equipe2 = ?, status = ?, gagnant = ?, perdant = ?, score_tab1 = ?, score_tab2 = ?, gagnant_tab = ?, perdant_tab = ? WHERE id_match = ?;'
-            connection.query(q2, [parseInt(scroreEquipe1), parseInt(scroreEquipe2),'terminé', gagnant, perdant, scoreTabEquipe1, scoreTabEquipe2, gagnant_tab, perdant_tab, matchId], (err, result) => {
+            //Requete pour mettre à jour les scores dans la BD
+            const q2 = `UPDATE matchs SET scrore_equipe1 = ?, scrore_equipe2 = ?, status = ?, gagnant = ?,
+             perdant = ?, score_tab1 = ?, score_tab2 = ?, gagnant_tab = ?, perdant_tab = ? WHERE id_match = ?;`
+            connection.query(q2, [parseInt(scroreEquipe1), parseInt(scroreEquipe2),'terminé', gagnant,
+                 perdant, scoreTabEquipe1, scoreTabEquipe2, gagnant_tab, perdant_tab, matchId], (err, result) => {
                 if(err){
                     console.log(err)
                     return res.status(500).json({ error: 'Database update error' })

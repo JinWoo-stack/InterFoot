@@ -33,7 +33,7 @@ export default function UserPage() {
 
     return (
         <>
-            {/*POUR LES UTILISATEURS SIMPLES */}
+            {/*NAVIGATION POUR LES UTILISATEURS SIMPLES */}
             <Routes>
                 <Route element={
                     <>
@@ -43,7 +43,6 @@ export default function UserPage() {
                         </div>
                     </>
                 }>
-
                     <Route path='/' element={<Home />} />
                     <Route path='/phase' element={<Phases />} />
                     <Route path='/resultat' element={<Resultats />} />
