@@ -86,16 +86,18 @@ routerScore.put('/scoreMatch/:id', (req, res) => {
 
 export const routerButeurs = express.Router()
 routerButeurs.post('/AddButeur', (req, res) => {
-    const { matchId, joueur, minute, equipe } = req.body
+    const { matchId, buteurs } = req.body
     connection.query('SELECT tournoi_id FROM tournois_id', (err, tournoi_id) => {
         if (err) {
             console.log('AUCUN TOURNOI EN COURS')
         } else if (tournoi_id.length) {
             const q = `INSERT INTO buts (match_id, nom_joueur, minute, equipe, tournoi_id) VALUE(?, ?, ?, ?, ?)`
-            connection.query(q, [matchId, joueur, minute, equipe, tournoi_id[0].tournoi_id], (err) => {
-                if (err) {
-                    return res.status(500).send('Erreur de la base de donnée lors de l\'enregistrement des buteurs')
-                }
+            buteurs.map(b => {
+                connection.query(q, [matchId, b.joueur, b.minute, b.equipe, tournoi_id[0].tournoi_id], (err) => {
+                    if (err) {
+                        return res.status(500).send('Erreur de la base de donnée lors de l\'enregistrement des buteurs')
+                    }
+                })
             })
         }
     })
@@ -119,3 +121,39 @@ routerGetButeur.get('/getButeur', (req, res) => {
         }
     })
 }) 
+
+export const routerGetAllButeur = express.Router()
+routerGetButeur.get('/getAllButeur', (req, res) => {
+    connection.query('SELECT tournoi_id FROM tournois_id', (err, tournoi_id) => {
+        if (err) {
+            console.log('AUCUN TOURNOI EN COURS')
+        } else if (tournoi_id.length) {
+            const q = `SELECT nom_joueur as joueur, minute, equipe FROM buts WHERE tournoi_id = ?;`
+            connection.query(q, [tournoi_id[0].tournoi_id], (err, buteurs) => {
+                if (err) {
+                    return res.status(500).send('ERREUR DE LA BASE DE DONNEE')
+                } else {
+                    return res.status(200).send(buteurs)
+                }
+            })
+        }
+    })
+})
+
+export const routerGetMeilleurButeur = express.Router()
+routerGetMeilleurButeur.get('/getMeilleurButeur', (req, res) => {
+    connection.query('SELECT tournoi_id FROM tournois_id', (err, tournoi_id) => {
+        if (err) {
+            console.log('AUCUN TOURNOI EN COURS')
+        } else {
+            const q = `SELECT nom_joueur, equipe FROM buts WHERE tournoi_id = ?;`
+            connection.query(q, [tournoi_id[0].tournoi_id], (err, result) => {
+                if(err){
+                    return res.status(500).send('Erreur lors de la recupération des buteurs')
+                } else {
+                    return res.status(200).send(result)
+                }
+            })
+        }
+    })
+})

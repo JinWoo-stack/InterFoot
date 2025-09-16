@@ -12,6 +12,17 @@ export default function Calendrier(){
     
     console.log(match)
 
+    const [bestScorer, setBestScorer] = useState([])
+    useEffect(() => {
+        try {
+            axios.get('http://localhost:5000/getMeilleurButeur')
+                .then(res => setBestScorer(res.data))
+        } catch (error) {
+            console.log(error)
+        }
+    }, [])
+    console.log(bestScorer)
+
     return (
         <>
         {match.length > 0 ? 

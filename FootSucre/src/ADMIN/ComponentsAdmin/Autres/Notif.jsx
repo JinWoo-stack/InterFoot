@@ -9,7 +9,7 @@ export default function Notif({notif, alert, setNotif, error = Boolean}) {
     return (
         <>
             {notif &&
-                <div className="w-full absolute top-5 flex justify-center items-center notif z-50">
+                <div className="w-full fixed top-5 flex justify-center items-center notif z-50">
                     <p className={error ? "bg-red-800 text-[15px] font-semibold px-5 rounded-lg" : "bg-green-800 text-[15px] font-semibold px-5 rounded-lg"}>{alert}</p>
                 </div>
             }

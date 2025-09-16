@@ -71,7 +71,7 @@ useEffect(() => {
 
 
   return (
-    <>
+    <> 
     <div className="w-full relative">
       <form className="w-auto laptop:w-[50%] text-center tablet:mx-auto text-sm tablet:text-xl font-mono">
         <div className="mb-10 mt-5 bg-black/50 pb-10">

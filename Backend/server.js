@@ -3,11 +3,11 @@ import express from 'express'
 import mysql2 from 'mysql2'
 import cors from 'cors'
 import { routerAdminSecure, routerLogin, routerRegister } from './Routes/LoginAdmin.js'
-import { routerTournois, routerNiveauSelect, routerTournoiEnd, routerPhaseTournois, routerTournoiEncoursExist } from './Routes/tournois.js'
+import { routerTournois, routerNiveauSelect, routerTournoiEnd, routerPhaseTournois, routerTournoiEncoursExist, routerSaveChampion } from './Routes/tournois.js'
 import { routerRank, routerGetRank } from './Routes/CLassement.js'
 import { routerAddMatch, routerCreatedMatch, routerMatchAdded, routerMatchFini, routerProgramMatch } from './Routes/Matchs.js'
 import { getTournoisRouter, routerEquipeParticipante } from './Routes/Filieres.js'
-import { routerButeurs, routerGetButeur, routerScore } from './Routes/ScoreResult.js'
+import { routerButeurs, routerGetAllButeur, routerGetButeur, routerGetMeilleurButeur, routerScore } from './Routes/ScoreResult.js'
 import { routerFilterResult, routerResult } from './Routes/Results.js'
 import { routerBestRank } from './Routes/Home.js'
 import { routerDaleteMatch } from './Routes/deleteCreatedMatch.js'
@@ -17,7 +17,7 @@ import { routerCanPassToDemi, routerGetMatchQuart, routerGetQuartTeam, routerMat
 import { routerCanPassToFinal, routerDemiDateMatch, routerGetDemiTeam, routerGetMatchDemi, routerMatchDemi } from './Routes/FinalTourTeam/Demi.js'
 import { routerfinaleDateMatch, routerFinaleTerminer, routerGetChampions, routerGetFinaleTeam, routerGetMatchFinale, routerMatchFinale } from './Routes/FinalTourTeam/Finale.js'
 import { routerBracketMatch, routerGetGagnant, routerScoreInBracket } from './Routes/FinalTourTeam/Bracket.js'
-import { routerGetTeamRank, routerSearch, routerSuggestSearch } from './Routes/Search/Search.js'
+import { routerChampions, routerGetTeamRank, routerSearch, routerSuggestSearch } from './Routes/Search/Search.js'
 import { routerEquipe } from './Routes/Equipes.js'
 import { routerChangeDate } from './Routes/FinalTourTeam/ChangeDate.js'
 
@@ -29,7 +29,7 @@ app.use(cors()) // Pour permettre la connexion entre le frontend et le backend
 app.use(routerEquipe)   
 app.use(routerEquipeParticipante)
 
-//Login admin :   
+//Login admin :    
 app.use(routerLogin)
 app.use(routerRegister) 
 app.use(routerAdminSecure) 
@@ -39,6 +39,7 @@ app.use(routerPhaseTournois)
 app.use(routerTournois)
 app.use(routerTournoiEnd)
 app.use(routerTournoiEncoursExist)
+app.use(routerSaveChampion)
 //Classement :
 app.use(routerRank)   
 app.use(routerGetRank) 
@@ -62,6 +63,7 @@ app.use(routerFilterResult)
 app.use(routerSearch)
 app.use(routerSuggestSearch)
 app.use(routerGetTeamRank)
+app.use(routerChampions)
 //Passage Au Tour Suivant :
 app.use(routerToEighth)
 app.use(routerToQuarter)
@@ -94,6 +96,8 @@ app.use(routerGetGagnant)
 //Buteurs :
 app.use(routerButeurs)
 app.use(routerGetButeur)
+app.use(routerGetMeilleurButeur)
+app.use(routerGetAllButeur)
 //Finale :
 app.use(routerMatchFinale)
 app.use(routerGetMatchFinale)

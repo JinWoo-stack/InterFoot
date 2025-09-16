@@ -2,6 +2,7 @@ import axios from 'axios'
 import React, { useEffect, useState } from 'react'
 import ResultMatch from '../RankTour/ResultMatch'
 import Notif from '../Autres/Notif'
+import Entete from './Entete/Entete.jsx'
 
 export default function DemiAdmin() {
 
@@ -19,15 +20,15 @@ export default function DemiAdmin() {
   const [endMatch, setEndMatch] = useState([])
   useEffect(() => {
     axios.get('http://localhost:5000/peutPasserAufinale')
-      .then(res => setEndMatch(res.data)) 
+      .then(res => setEndMatch(res.data))
   }, [])
-  const [notif, setNotif] = useState(false)  
+  const [notif, setNotif] = useState(false)
   const [alert, setAlert] = useState('')
   const [error, setError] = useState(false)
 
   console.log(endMatch.length)
   const passerAuFinale = () => {
-    if(endMatch.length == 0){
+    if (endMatch.length == 0) {
       try {
         axios.put('http://localhost:5000/passerAuFinale').then(res => setAlert(res.data))
         axios.post('http://localhost:5000/matchFinale')
@@ -46,9 +47,9 @@ export default function DemiAdmin() {
     setDate(e.target.value)
   }
   const afficherMatch = (match) => {
-    if(date != ''){
+    if (date != '') {
       try {
-        axios.put(`http://localhost:5000/demiDateMatch/${match.id_match}`, {date : date}).then(res => setAlert(res.data))
+        axios.put(`http://localhost:5000/demiDateMatch/${match.id_match}`, { date: date }).then(res => setAlert(res.data))
         setNotif(true)
       } catch (error) {
         console.log(error)
@@ -64,20 +65,23 @@ export default function DemiAdmin() {
   return (
 
     <div className='admin h-screen p-10 flex flex-col justify-center items-center'>
-      <Notif notif={notif} alert={alert} setNotif={setNotif} error={error}/>
+      <Notif notif={notif} alert={alert} setNotif={setNotif} error={error} />
+      <Entete />
       <h1 className='text-xl font-bold mb-5 text-center'>Demi finale</h1>
-      { matchDemi.length > 0 &&
-      matchDemi.map((match, index) => (
-      <div key={index} className='flex gap-5 mb-2 justify-center'>
-        <div className=' text-center rounded w-28 bg-green-900'>{match.equipe1}</div>
-        <div>vs</div>
-        <div className=' text-center rounded w-28 bg-green-900'>{match.equipe2}</div>
-        <div><input className='bg-transparent border-b-2 border-black text-gray-500' type="date" onChange={handleDate}/></div>
-        <div>
-          <button className={`text-blue-800 font-bold bg-white px-2 rounded`} onClick={(e) =>{e.preventDefault(); afficherMatch(match)}}>Afficher</button>
-        </div>
-        {console.log(match.id_match)}
-      </div>))}
+      {matchDemi.length > 0 &&
+        matchDemi.map((match, index) => (
+          <div key={index} className='flex gap-5 mb-4 laptop:mb-2 justify-center items-center bg-black/45 py-8 px-5 rounded'>
+            <div className='flex flex-col laptop:flex-row laptop:gap-5'>
+              <div className=' text-center rounded w-28 text-lg font-bold'>{match.equipe1}</div>
+              <div className='text-center'>vs</div>
+              <div className=' text-center rounded w-28 text-lg font-bold'>{match.equipe2}</div>
+            </div>
+            <div><input className='bg-transparent border-b-2 border-black text-gray-500' type="date" onChange={handleDate} /></div>
+            <div>
+              <button className={`text-blue-800 font-bold bg-white px-2 rounded`} onClick={(e) => { e.preventDefault(); afficherMatch(match) }}>Afficher</button>
+            </div>
+            {console.log(match.id_match)}
+          </div>))}
 
       <ResultMatch />
 

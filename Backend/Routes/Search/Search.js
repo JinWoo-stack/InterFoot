@@ -71,3 +71,19 @@ routerGetTeamRank.get('/teamRank', (req, res) => {
         }
     })
 })
+
+export const routerChampions = express.Router()
+routerChampions.get('/champions', (req, res) => {
+    const q = `SELECT e.nom_equipe FROM tournois t JOIN equipes e ON e.id_equipe = t.champion;`
+    connection.query(q, (err, result) => {
+        if(err){
+            return res.status(500).send('Erreur dans la base de donnée')
+        } else {
+            const champions = []
+            result.map(c => {
+                champions.push(c.nom_equipe)
+            })
+            return res.status(200).send(champions)
+        }
+    })
+})

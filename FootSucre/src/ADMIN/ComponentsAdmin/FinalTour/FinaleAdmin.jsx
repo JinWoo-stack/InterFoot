@@ -2,6 +2,7 @@ import axios from 'axios'
 import { useEffect, useState } from 'react'
 import ResultMatch from '../RankTour/ResultMatch'
 import Notif from '../Autres/Notif'
+import Entete from './Entete/Entete.jsx'
 
 export default function FinaleAdmin() {
   const [matchFinale, setMatchFinale] = useState([])
@@ -44,7 +45,18 @@ export default function FinaleAdmin() {
   }
   console.log(matchFinale)
   const AfficherChampion = () => {
-
+    if(!errorFinal){
+      try {
+        axios.put('http://localhost:5000/saveChampion')
+      } catch (error) {
+        console.log(error)
+      }
+    }
+    else {
+      setNotif(true)
+      setError(true)
+      setAlert(errorFinal)
+    }
   }
   const [tournoiEnCour, setTournoiEnCour] = useState([])
   useEffect(() => {
@@ -79,14 +91,15 @@ export default function FinaleAdmin() {
 
     <div className='admin h-screen p-10 flex flex-col justify-center items-center'>
       <Notif notif={notif} alert={alert} setNotif={setNotif} error={error}/>
-      <h1 className='text-xl font-bold mb-5'>Finale</h1>
+      <Entete />
+      <h1 className='text-xl laptop:text-2xl font-bold mb-5 text-center'>Finale</h1>
       {matchFinale.length > 0 &&
         matchFinale.map((match, index) => (
-          <div key={index} className='flex flex-col laptop:flex-row gap-5 mb-2 justify-center items-center'>
-            <div className='flex gap-4'>
-              <div className=' text-center rounded w-28 bg-green-900'>{match.equipe1}</div>
-              <div>vs</div>
-              <div className=' text-center rounded w-28 bg-green-900'>{match.equipe2}</div>
+          <div key={index} className='flex gap-5 mb-4 laptop:mb-2 justify-center items-center bg-black/45 py-8 px-5 rounded'>
+            <div className='flex flex-col laptop:flex-row laptop:gap-5'>
+              <div className=' text-center rounded w-28 text-lg font-bold'>{match.equipe1}</div>
+              <div className='text-center'>vs</div>
+              <div className=' text-center rounded w-28 text-lg font-bold'>{match.equipe2}</div>
             </div>
             <div><input className='bg-transparent border-b-2 border-black text-gray-500' type="date" onChange={handleDate} /></div>
             <div>
@@ -102,3 +115,15 @@ export default function FinaleAdmin() {
     </div>
   )
 }
+
+
+const tab = [1,2,2,3,3,3,3,3,3,3,4,4,4]
+const occurs = {}
+for(let i = 0; i < tab.length; i++){
+  if(occurs[tab[i]]){
+    occurs[tab[i]]++
+  } else {
+    occurs[tab[i]] = 1
+  }
+}
+console.log(occurs, occurs[3])

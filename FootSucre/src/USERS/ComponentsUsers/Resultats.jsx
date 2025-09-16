@@ -16,10 +16,10 @@ export default function Resultats() {
     try {
       axios.get('http://localhost:5000/getFilterResult', { params: { filtre: filtre } })
         .then(res => setResult(res.data))
-    } catch (error) {
-      console.log(error)
-    }
-  }, [filtre])
+      } catch (error) {
+        console.log(error)
+      }
+    }, [filtre])
   console.log(filtre)
   const [phase, setPhase] = useState()
   useEffect(() => {
@@ -33,6 +33,11 @@ export default function Resultats() {
   const filtreTab = ['classement', 'huitieme', 'quart', 'demi', 'finale']
   const indexPhase = filtreTab.indexOf(phase)
 
+  const goals = []
+  result.map(r => {
+    goals.push(r.buteur)
+  })
+  console.log(goals)
 
   return (
     <>
@@ -61,7 +66,7 @@ export default function Resultats() {
               <tbody>
                 {result.map((result, i) => (
                   <ScoreResultat
-                    className={`${i % 2 === 0 ? 'bg-gray-500' : 'bg-gray-600'} my-1 border-b border-x-2`}
+                    className={`${i % 2 === 0 ? 'bg-gray-500 h-[60px]' : 'bg-gray-600 h-[60px]'} my-1 border-b border-x-2`}
                     key={i}
                     phase={result.phases.toUpperCase()}
                     date={result.date_match.split('T')[0]}
@@ -109,8 +114,8 @@ export function ScoreResultat({ className, phase, date, equipe1, equipe2, scoreE
         }
       </td>
 
-      <td className="flex flex-col justify-center">
-        <div className="flex gap-2 justify-center">
+      <td className={(scoreTab1 != null && scoreTab2 != null) && "flex flex-col justify-center items-center"}>
+        <div className="flex gap-2 justify-center items-center">
           <p className="tablet:text-[20px]" style={style1}>{scoreEquipe1}</p>
           <p className="tablet:text-[20px]">-</p>
           <p className="tablet:text-[20px]" style={style2}>{scoreEquipe2}</p>
@@ -138,4 +143,19 @@ export function ScoreResultat({ className, phase, date, equipe1, equipe2, scoreE
       </td>
     </tr>
   );
+}
+
+const personne = {nom : 'Mahery', age : 24}
+const people = [{nom : 'Mahery', age : 23}, {nom : 'Nomena', age : 6},{nom : 'Din', age : 21}]
+let inclus = false
+for(let i = 0; i < people.length; i++){
+  if(personne.nom === people[i].nom && personne.age === people[i].age){
+    inclus = true
+    break
+  }
+}
+if(inclus){
+  console.log('Oui, elle y est')
+} else {
+  console.log('Non')
 }

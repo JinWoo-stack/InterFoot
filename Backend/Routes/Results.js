@@ -8,11 +8,11 @@ routerResult.get('/results', (req, res) => {
             console.log(err)
         }
         const queryResult = `SELECT m.phases, m.id_match, m.date_match, e1.nom_equipe as equipe1, m.scrore_equipe1 as score1, e2.nom_equipe as equipe2, m.scrore_equipe2 as score2 FROM  matchs m JOIN equipes e1 ON e1.id_equipe = m.id_equipe1 JOIN equipes e2 ON e2.id_equipe = m.id_equipe2 WHERE m.status = 'terminé' AND m.tournoi_id = ?`
-        if (result.length) {
+        if (result.length) { 
             connection.query(queryResult, [result[0].tournoi_id], (err, resultMatchs) => {
                 if (err) {
                     console.log(err)
-                    return res.status(500).send('Erreur serveur')
+                    return res.status(500).send('Erreur serveur') 
                 } else {
                     const queryButeur = `SELECT match_id, nom_joueur, minute, equipe FROM buts WHERE tournoi_id = ?;`
                     connection.query(queryButeur, [result[0].tournoi_id], (err, buteur) => {
@@ -47,7 +47,7 @@ routerFilterResult.get('/getFilterResult', (req, res) => {
                         console.log(err)
                         return res.status(500).send('Erreur serveur')
                     } else {
-                        const queryButeur = `SELECT match_id, nom_joueur, minute, equipe FROM buts WHERE tournoi_id = ?;`
+                        const queryButeur = `SELECT match_id, nom_joueur, minute, equipe FROM buts WHERE tournoi_id = ? ORDER BY minute;`
                         connection.query(queryButeur, [tournoi_id[0].tournoi_id], (err, buteur) => {
                             if (err) {
                                 console.log(err)
@@ -68,7 +68,7 @@ routerFilterResult.get('/getFilterResult', (req, res) => {
                         console.log(err)
                         return res.status(500).send('Erreur serveur')
                     } else {
-                        const queryButeur = `SELECT match_id, nom_joueur, minute, equipe FROM buts WHERE tournoi_id = ?;`
+                        const queryButeur = `SELECT match_id, nom_joueur, minute, equipe FROM buts WHERE tournoi_id = ? ORDER BY minute;`
                         connection.query(queryButeur, [tournoi_id[0].tournoi_id], (err, buteur) => {
                             if (err) {
                                 console.log(err)

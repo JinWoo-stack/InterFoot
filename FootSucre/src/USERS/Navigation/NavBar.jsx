@@ -51,10 +51,10 @@ export default function NavBar({open, toggle, restRef}){
             
             <div ref={restRef} className={open ? 'flex flex-col justify-center w-[220px] h-[230px] rounded-lg py-2 navBar2 z-50' : 'hidden'}>
                 <nav className='mx-auto'>
-                    <NavLink onClick={toggle} className="flex gap-2 m-2 w-[85%] hover:bg-gray-400 p-1 hover:text-black rounded-xl" to='/'><HomeIcon className='w-6 h-6  mx-1'/> Accueil</NavLink>
-                    <NavLink onClick={toggle} className="flex gap-2 m-2 w-[85%] hover:bg-gray-400 p-1 hover:text-black rounded-xl" to='/phase'><ListBulletIcon className='w-6 h-6 mx-1'/>Phases</NavLink>
-                    <NavLink onClick={toggle} className="flex gap-2 m-2 w-[85%] hover:bg-gray-400 p-1 hover:text-black rounded-xl" to='/resultat'><ClipboardDocumentListIcon className='w-6 h-6 mx-1'/>Résultats</NavLink>
-                    <NavLink onClick={toggle} className="flex gap-2 m-2 w-[85%] hover:bg-gray-400 p-1 hover:text-black rounded-xl" to='/calendrier'><CalendarDaysIcon className='w-6 h-6 mx-1' />Calendrier</NavLink>
+                    <NavLink onClick={toggle} className="flex gap-2 m-2 w-[85%] hover:text-green-600 hover:underline p-1 rounded-xl" to='/'><HomeIcon className='w-6 h-6  mx-1'/> Accueil</NavLink>
+                    <NavLink onClick={toggle} className="flex gap-2 m-2 w-[85%] hover:text-green-600 hover:underline p-1 rounded-xl" to='/phase'><ListBulletIcon className='w-6 h-6 mx-1'/>Phases</NavLink>
+                    <NavLink onClick={toggle} className="flex gap-2 m-2 w-[85%] hover:text-green-600 hover:underline p-1 rounded-xl" to='/resultat'><ClipboardDocumentListIcon className='w-6 h-6 mx-1'/>Résultats</NavLink>
+                    <NavLink onClick={toggle} className="flex gap-2 m-2 w-[85%] hover:text-green-600 hover:underline p-1 rounded-xl" to='/calendrier'><CalendarDaysIcon className='w-6 h-6 mx-1' />Calendrier</NavLink>
                 </nav>
             </div>
         </nav>

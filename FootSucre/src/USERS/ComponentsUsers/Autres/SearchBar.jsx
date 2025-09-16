@@ -5,6 +5,7 @@ import { MagnifyingGlassIcon, XCircleIcon, FaceFrownIcon } from '@heroicons/reac
 export default function SearchBar() {
 
     const [phase, setPhase] = useState()
+    const [champion, setChampion] = useState([])
     useEffect(() => {
         try {
             axios.get('http://localhost:5000/getPhaseTournois')
@@ -12,7 +13,23 @@ export default function SearchBar() {
         } catch (error) {
             console.log(error)
         }
+        try {
+            axios.get('http://localhost:5000/champions')
+                .then(res => setChampion(res.data))
+        } catch (error) {
+            console.log(error)
+        }
     }, [])
+    // Compter les nombres de titres attribué achaque équipe :
+    const nombreDeTitre = {}
+    for (let i = 0; i < champion.length; i++) {
+        if (nombreDeTitre[champion[i]]) {
+            nombreDeTitre[champion[i]]++
+        } else {
+            nombreDeTitre[champion[i]] = 1
+        }
+    }
+    console.log(champion)
 
     const [nomEquipe, setNomEquipe] = useState('')
     const handleNomEquipe = (e) => {
@@ -20,7 +37,7 @@ export default function SearchBar() {
         if (e.target.value.length >= min_char) {
             setShowSuggest(true)
         } else if (e.target.value.length === 0) {
-            setShowSuggest(false) 
+            setShowSuggest(false)
         }
     }
     const [teamInfo, setTeamInfo] = useState({ matchsTerminer: [], matchsAVenir: [] })
@@ -39,7 +56,6 @@ export default function SearchBar() {
     }, [])
     let ekipa = []
     equipe.map(e => ekipa.push(e.nom_equipe))
-    console.log(suggest)
     const [errorSearch, setErrorSearch] = useState(false)
     const [rank, setRank] = useState([])
     const searchTeam = (nomEquipe) => {
@@ -64,7 +80,6 @@ export default function SearchBar() {
             }
         }
     }
-    console.log(rank)
 
     return (
         <>
@@ -93,6 +108,9 @@ export default function SearchBar() {
                     <div className="relative w-[90%] px-0 laptop:w-[500px] py-10 h-auto bg-black rounded-2xl mx-auto border-gray-500 border info-team">
                         <span onClick={() => setShowInfoTeam(false)} className="absolute top-1 right-1 cursor-pointer"><XCircleIcon className="w-6 h-6 text-white" /></span>
                         <h1 className="text-2xl text-center font-bold ">{nomEquipe.toUpperCase()}</h1>
+                        { nombreDeTitre[nomEquipe] && 
+                            <p className="my-5 text-xl font-bold text-green-800 text-center">Champion : {nombreDeTitre[nomEquipe]} fois</p>
+                        }
                         {(teamInfo.matchsTerminer.length === 0 && teamInfo.matchsAVenir.length === 0) &&
                             <div className="flex flex-col justify-center items-center gap-4">
                                 <FaceFrownIcon className="w-10 h-10 text-green-800" />
