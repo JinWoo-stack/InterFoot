@@ -9,9 +9,9 @@ export default function About() {
     navigate('/')
   }
   return (
-    <>
+    <div >
       <ArrowLeftIcon onClick={retour} onMouseEnter={() => setAccueil(true)} onMouseLeave={() => setAccueil(false)} className="relative w-8 h-6 mt-4 ml-4 bg-gray-700 rounded px-[2px] cursor-pointer hover:scale-105" />
-      {accueil && <p className="absolute text-sm left-14 mt-1">Accueil</p>}
+      {accueil && <p className="absolute text-sm left-14">Accueil</p>}
       <div className="max-w-4xl mx-auto px-4 py-10 text-gray-400">
         <div className="flex justify-between mb-5">
           <img className='w-[140px] h-[100px]' src="IspmClash.png" alt="Logo de footsucré" />
@@ -70,6 +70,6 @@ export default function About() {
           </p>
         </section>
       </div>
-    </>
+    </div>
   );
 }

@@ -49,7 +49,7 @@ routerMatchAdded.get('/matchCree', (req, res) => {
         if(err){
             console.log('AUCUN TOURNOI EN COUR')
         } else if(tournoi_id.length){
-            const q1 = 'SELECT m.id_match, m.date_match, e.nom_equipe as equipe1, e1.nom_equipe as equipe2 FROM interfoot.matchs m JOIN equipes e ON m.id_equipe1 = e.id_equipe JOIN equipes e1 ON m.id_equipe2 = e1.id_equipe WHERE status = \'A venir\' AND date_match IS NOT NULL AND tournoi_id = ? ORDER BY date_match ASC LIMIT 1;'
+            const q1 = 'SELECT m.phases, m.id_match, m.date_match, e.nom_equipe as equipe1, e1.nom_equipe as equipe2 FROM interfoot.matchs m JOIN equipes e ON m.id_equipe1 = e.id_equipe JOIN equipes e1 ON m.id_equipe2 = e1.id_equipe WHERE status = \'A venir\' AND date_match IS NOT NULL AND tournoi_id = ? ORDER BY date_match ASC LIMIT 1;'
             connection.query(q1,[tournoi_id[0].tournoi_id], (err, result) => {
                 if(err) {
                     console.log(err)

@@ -1,13 +1,12 @@
-import axios from "axios"
-import { useEffect, useState } from "react"
-import SearchBar from "./Autres/SearchBar"
-import Footer from "./Autres/Footer"
-import Notif from "../../ADMIN/ComponentsAdmin/Autres/Notif"
-
-
+import axios from "axios";
+import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
+import { FaFutbol } from "react-icons/fa";
+import Footer from "./Autres/Footer";
 export default function Resultats() {
+  const [result, setResult] = useState([]);
 
-  const [result, setResult] = useState([])
+
   const [filtre, setFiltre] = useState('')
   const handleFilter = (e) => {
     setFiltre(e.target.value)
@@ -39,8 +38,60 @@ export default function Resultats() {
   })
   console.log(goals)
 
+
+  // useEffect(() => {
+  //   axios.get("http://localhost:5000/results").then((res) => setResult(res.data)).catch(console.log);
+  // }, []);
+
   return (
-    <>
+    <div className="min-h-screen  pt-[150px]  bg-gradient-to-br from-green-900 via-green-900 to-green-900  space-y-12">
+
+      {/* TITRE */}
+      <motion.div
+        initial={{ opacity: 0, y: -40 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+        className="max-w-4xl  mx-auto mb-12 p-8 bg-gradient-to-r from-gray-300 via-white to-gray-300 rounded-3xl shadow-2xl relative overflow-hidden"
+      >
+        <motion.div
+          className="absolute -top-10 -left-10 w-40 h-40 bg-lime-700 rounded-full opacity-20 animate-pulse-slow"
+          initial={{ scale: 0 }}
+          animate={{ scale: 1.2 }}
+          transition={{ repeat: Infinity, duration: 6, repeatType: "mirror" }}
+        />
+        <motion.div
+          className="absolute -bottom-10 -right-10 w-56 h-56 bg-green-900 rounded-full opacity-20 animate-pulse-slow"
+          initial={{ scale: 0 }}
+          animate={{ scale: 1.1 }}
+          transition={{ repeat: Infinity, duration: 8, repeatType: "mirror" }}
+        />
+
+        <motion.h2
+          initial={{ opacity: 0, y: -20, scale: 0.9 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.6 }}
+          className="text-3xl md:text-4xl font-extrabold text-gray-500 mb-4 drop-shadow-lg  text-center"
+        >
+          Bienvenue dans la page résultat !
+        </motion.h2>
+
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.3, duration: 0.8 }}
+          className="text-black text-sm md:text-base leading-relaxed"
+        >
+          Retrouvez ici tous les résultats et classements de vos équipes favorites.
+          Abonnez-vous à notre newsletter pour ne rien manquer des matchs et des tournois !
+        </motion.p>
+
+        <motion.div
+          initial={{ width: 0 }}
+          animate={{ width: "60%" }}
+          transition={{ duration: 0.8, delay: 0.5 }}
+          className="h-1 bg-white/50 rounded-full mt-6 mx-auto"
+        />
+      </motion.div>
       <div className="w-full text-center laptop:text-start">
         <select className="laptop:ml-8 text-sm laptop:text-[15px] w-[130px] laptop:w-[170px] bg-black/10 border rounded" name="filtre" value={filtre} onChange={handleFilter}>
           <option className="text-black text-sm laptop:text-[15px] font-semibold px-3" value="Tous">Tous</option>
@@ -51,111 +102,93 @@ export default function Resultats() {
           <option className={`text-black text-sm laptop:text-[15px] font-semibold px-3 ${4 > indexPhase && 'text-gray-700'}`} name="4" disabled={4 > indexPhase} value="finale">Finale</option>
         </select>
       </div>
-      {result.length > 0 ?
-        <div className="my-4 min-h-screen">
-          <div className=" h-auto pb-10 ">
-            <h1 className="font-bold text-center py-[20px]">Voici les résultats</h1>
-            <table className="w-full border overflow-auto">
-              <thead className="bg-blue-950">
-                <th className="tablet:text-lg py-3">Phase</th>
-                <th className="tablet:text-lg py-3">Date</th>
-                <th className="tablet:text-lg py-3">Equipe1</th>
-                <th className="tablet:text-lg py-3">Scores</th>
-                <th className="tablet:text-lg py-3">Equipe2</th>
-              </thead>
-              <tbody>
-                {result.map((result, i) => (
-                  <ScoreResultat
-                    className={`${i % 2 === 0 ? 'bg-gray-500 h-[60px]' : 'bg-gray-600 h-[60px]'} my-1 border-b border-x-2`}
-                    key={i}
-                    phase={result.phases.toUpperCase()}
-                    date={result.date_match.split('T')[0]}
-                    equipe1={result.equipe1}
-                    equipe2={result.equipe2}
-                    scoreEquipe1={result.score1}
-                    scoreEquipe2={result.score2}
-                    buteurs={result.buteur}
-                  />
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div> :
-        <div className="min-h-screen">
-          <p className="w-1/2 mx-auto text-xl font-semibold font-sans">Pas encore de match terminer pour le moment. Nous vous suggerons de revenir plus tard</p>
-        </div>
-      }
+      <motion.h1
+        initial={{ opacity: 0, y: -40 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+        className="text-4xl md:text-5xl font-extrabold text-white text-center drop-shadow-lg"
+      >
+        Résultats des Matchs
+      </motion.h1>
+
+      {/* TIMELINE */}
+      <div className="relative max-w-4xl mx-auto">
+        {/* Ligne verticale */}
+        <div className="absolute left-1/2 transform -translate-x-1/2 w-1 bg-white/20 h-full"></div>
+
+        <motion.div
+          initial="hidden"
+          animate="visible"
+          variants={{
+            hidden: {},
+            visible: { transition: { staggerChildren: 0.1 } },
+          }}
+          className="flex flex-col gap-8"
+        >
+          {result.length > 0 ? result.map((r, i) => <TimelineMatch key={i} data={r} />)
+            : <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-center text-white text-lg mt-20">
+              Pas encore de match terminé. Revenez plus tard.
+            </motion.p>}
+        </motion.div>
+      </div>
       <Footer />
-    </>
-  )
-}
-
-export function ScoreResultat({ className, phase, date, equipe1, equipe2, scoreEquipe1, scoreEquipe2, scoreTab1, scoreTab2, buteurs = [] }) {
-  const style1 = scoreEquipe1 > scoreEquipe2 ? { color: '#11e24c' } : scoreEquipe1 < scoreEquipe2 ? { color: 'red' } : undefined;
-  const style2 = scoreEquipe1 < scoreEquipe2 ? { color: '#11e24c' } : scoreEquipe1 > scoreEquipe2 ? { color: 'red' } : undefined;
-
-  const buteurs1 = buteurs.filter(b => b.equipe === equipe1);
-  const buteurs2 = buteurs.filter(b => b.equipe === equipe2);
-
-  return (
-    <tr className={className}>
-      <td className="text-[10px] laptop:text-[13px] text-blue-950 text-center font-semibold">{phase}</td>
-      <td className="text-[12px]   tablet:text-sm laptop:text-lg py-2 text-center font-semibold">{date}</td>
-      <td className="text-[12px] tablet:text-sm  py-2 text-center font-semibold ">{equipe1}
-        {buteurs1.length > 0 &&
-          <div className="relative group">
-            <span className="text-[9px] text-black underline cursor-pointer">Buteurs</span>
-            <div className="absolute hidden w-[60%] group-hover:block bg-gray-800 text-white  text-[9px] tablet:text-xs rounded p-1 top-full left-[20%] mt-1 z-10">
-              {buteurs1.map((b, i) => (
-                <p key={i} >{b.minute}' {b.nom_joueur}</p>
-              ))}
-            </div>
-          </div>
-        }
-      </td>
-
-      <td className={(scoreTab1 != null && scoreTab2 != null) && "flex flex-col justify-center items-center"}>
-        <div className="flex gap-2 justify-center items-center">
-          <p className="tablet:text-[20px]" style={style1}>{scoreEquipe1}</p>
-          <p className="tablet:text-[20px]">-</p>
-          <p className="tablet:text-[20px]" style={style2}>{scoreEquipe2}</p>
-        </div>
-        {(scoreTab1 != null && scoreTab2 != null) &&
-          <div className="flex gap-2 justify-center">
-            <p className="text-[10px]">TAB :</p>
-            <p className="text-[10px]">{scoreTab1}</p>
-            <p className="text-[10px]">-</p>
-            <p className="text-[10px]">{scoreTab2}</p>
-          </div>
-        }
-      </td>
-      <td className="text-[12px] tablet:text-sm py-2 text-center font-semibold">{equipe2}
-        {buteurs2.length > 0 &&
-          <div className="relative group">
-            <span className="text-[9px] text-black underline cursor-pointer">Buteurs</span>
-            <div className="absolute hidden w-[60%] group-hover:block bg-gray-800 text-white  text-[9px] tablet:text-xs rounded p-1 top-full left-[20%] mt-1 z-10">
-              {buteurs2.map((b, i) => (
-                <p key={i}  >{b.minute}' {b.nom_joueur}</p>
-              ))}
-            </div>
-          </div>
-        }
-      </td>
-    </tr>
+    </div>
   );
 }
 
-const personne = {nom : 'Mahery', age : 24}
-const people = [{nom : 'Mahery', age : 23}, {nom : 'Nomena', age : 6},{nom : 'Din', age : 21}]
-let inclus = false
-for(let i = 0; i < people.length; i++){
-  if(personne.nom === people[i].nom && personne.age === people[i].age){
-    inclus = true
-    break
-  }
+function TimelineMatch({ data }) {
+  const { phases, date_match, equipe1, equipe2, score1, score2, buteur } = data;
+
+  const style1 = score1 > score2 ? { color: "#11e24c" } : score1 < score2 ? { color: "#ff4c4c" } : {};
+  const style2 = score2 > score1 ? { color: "#11e24c" } : score2 < score1 ? { color: "#ff4c4c" } : {};
+
+  const buteurs1 = buteur.filter((b) => b.equipe === equipe1);
+  const buteurs2 = buteur.filter((b) => b.equipe === equipe2);
+
+  return (
+
+
+    <motion.div
+      initial={{ opacity: 0, x: -50 }}
+      animate={{ opacity: 1, x: 0 }}
+      whileHover={{ scale: 1.03 }}
+      transition={{ duration: 0.5 }}
+      className="relative bg-gradient-to-r from-slate-800 via-slate-700 to-slate-800 rounded-2xl p-6 shadow-2xl hover:shadow-cyan-500/50 w-full md:w-3/4 mx-auto"
+    >
+      {/* Cercle sur la timeline */}
+      <div className="absolute left-1/2 transform -translate-x-1/2 -top-4 w-8 h-8 bg-cyan-500 rounded-full shadow-lg flex items-center justify-center">
+        <FaFutbol className="text-white" />
+      </div>
+
+      {/* Match */}
+      <div className="flex flex-row items-center justify-between gap-4 md:gap-6 mt-4">
+        <TeamColumn name={equipe1} buteurs={buteurs1} score={score1} style={style1} />
+        <div className="text-gray-400 font-bold text-[10px] md:text-sm">{phases.toUpperCase()} {phases === 'classement' ? "GENERALE" : ""}</div>
+        <TeamColumn name={equipe2} buteurs={buteurs2} score={score2} style={style2} />
+      </div>
+
+      {/* Date */}
+      <p className="text-gray-300 text-xs md:text-sm text-center mt-3">Date : {date_match.split("T")[0]}</p>
+    </motion.div>
+  );
 }
-if(inclus){
-  console.log('Oui, elle y est')
-} else {
-  console.log('Non')
+
+function TeamColumn({ name, buteurs, score, style }) {
+  return (
+    <div className="flex flex-col items-center relative">
+      <p className="text-white font-semibold">{name}</p>
+      <p className="text-white font-bold text-lg md:text-xl" style={style}>{score}</p>
+      {buteurs.length > 0 && (
+        <div className="relative group mt-1">
+          <span className="text-xs text-cyan-400 p-2 underline cursor-pointer">Buteurs</span>
+          <motion.div
+            whileHover={{ opacity: 1, y: 0 }}
+            className="absolute hidden group-hover:block text-center bg-gray-800 text-white text-xs rounded p-2 -right-10 mt-1 z-50 min-w-[120px] shadow-lg"
+          >
+            {buteurs.map((b, i) => <p key={i}>{b.minute}' {b.nom_joueur}</p>)}
+          </motion.div>
+        </div>
+      )}
+    </div>
+  );
 }

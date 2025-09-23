@@ -1,96 +1,165 @@
-import axios from "axios"
-import { useEffect, useState } from "react"
+import axios from "axios";
+import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 
-export default function Classement(){
+export default function Classement() {
+  const [rankStats, setRankStat] = useState([]);
+  const [page, setPage] = useState(1);
+  const [loading, setLoading] = useState(false);
 
-    console.log('first')
-    const [rankStats, setRankStat] = useState([])   
-    const [page, setPage] = useState(1)
-    const [loading, setLoading] = useState(false)
-    const fetchData = async (page) => { 
-        setLoading(true)
-        try {
-            await axios.get(`http://localhost:5000/getClassement?page=${page}`)
-                .then(res => res.data)
-                .then(data => setRankStat(prevData => [...prevData, ...data]))
-        } catch (error) {
-            console.log(error)
-        } finally {   
-            setLoading(false)
-        } 
+  const fetchData = async (page) => {
+    setLoading(true);
+    try {
+      const { data } = await axios.get(`http://localhost:5000/getClassement?page=${page}`);
+      setRankStat((prevData) => [...prevData, ...data]);
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoading(false);
     }
-    
-    useEffect(() => {
-        fetchData(page)  
-    }, [page]) 
-    const loadMore = (e) => {
-        e.preventDefault()
-        setPage(p => p + 1)
-    }
+  };
 
-    
-    return <>
-        <div className="min-h-screen my-4 max-w-[870px] overflow-x-auto bg-black ml-[10px] autoMarge:mx-auto rounded">
-            <div className="pb-5 min-w-[770px]"> 
-            <h1 className="font-bold text-center py-[20px] bg-red-800 overflow-x-auto mb-4 text-lg">CLASSEMENTS GENERALS</h1>
-            <table className="mx-auto overflow-x-auto ">
-                {rankStats.length > 0 ?  
-                <>
-                    <Entete /> 
-                        { rankStats.map((stat, i) => (
-                            <StatEquip key={i} rang={i + 1} equip={stat.nom_equipe} played={stat.match_joue} win={stat.gagne} lose={stat.defaite} draw={stat.draw} goalFor={stat.but_pour} goalContre={stat.but_contre} goalAverage={stat.diff} Point={stat.points}/>
-                        )) }
-                        {loading && <div className="ml-5 text-gray-500">Chargement...</div>}
-                    
-                    <button onClick={loadMore}>Voir plus</button>
-                </> : 
-                <div>
-                    <p className="w-1/2 mx-auto text-xl font-semibold font-sans">Pas encore de tournois en cours pour le moment. Nous vous suggerons de revenir plus tard</p>
-                </div>}
-            </table>
-            </div>
-        </div>
-    </>
+  useEffect(() => {
+    fetchData(page);
+  }, [page]);
 
+  const loadMore = () => setPage((p) => p + 1);
+
+  return (
+    <div className="min-h-screen relative bg-gradient-to-br from-green-900  overflow-x-auto via-green-900 to-green-900 mt-[-40px] pt-[150px] overflow-hidden">
+      {/* BACKGROUND ANIMÉ GRADIENT */}
+      <motion.div
+      initial={{ opacity: 0, y: -40 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.8 }}
+      className="max-w-4xl  mx-auto mb-12 p-8 bg-gradient-to-r from-gray-300 via-white to-gray-300 rounded-3xl shadow-2xl relative overflow-hidden"
+    >
+      <motion.div
+        className="absolute -top-10 -left-10 w-40 h-40 bg-lime-700 rounded-full opacity-20 animate-pulse"
+        initial={{ scale: 0 }}
+        animate={{ scale: 1.2 }}
+        transition={{ repeat: Infinity, duration: 6, repeatType: "mirror" }}
+      />
+      <motion.div
+        className="absolute -bottom-10 -right-10 w-56 h-56 bg-green-900 rounded-full opacity-20 animate-pulse"
+        initial={{ scale: 0 }}
+        animate={{ scale: 1.1 }}
+        transition={{ repeat: Infinity, duration: 8, repeatType: "mirror" }}
+      />
+
+      <motion.h2
+        initial={{ opacity: 0, y: -20, scale: 0.9 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.6 }}
+        className="text-3xl md:text-4xl font-extrabold text-gray-500 mb-4 drop-shadow-lg  text-center"
+      >
+        Classement général !
+      </motion.h2>
+
+      <motion.p
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.3, duration: 0.8 }}
+        className="text-black text-sm md:text-base leading-relaxed"
+      >
+        
+          Découvrez le classement complet des équipes du tournoi en cours. Les trois premières équipes
+          sont mises en avant avec un badge spécial. Suivez les performances et points de chaque équipe.
+      </motion.p>
+
+      <motion.div
+        initial={{ width: 0 }}
+        animate={{ width: "60%" }}
+        transition={{ duration: 0.8, delay: 0.5 }}
+        className="h-1 bg-white/50 rounded-full mt-6 mx-auto"
+      />
+    </motion.div>
+
+      {/* TABLEAU DES ÉQUIPES */}
+      {rankStats.length > 0 ? (
+        <motion.div
+          initial="hidden"
+          animate="visible"
+          variants={{
+            hidden: {},
+            visible: { transition: { staggerChildren: 0.1 } },
+          }}
+          className="max-w-6xl min-w-[850px] mx-auto my-10 p-6 bg-slate-900 bg-opacity-80 backdrop-blur-md rounded-3xl shadow-2xl"
+        >
+          <Entete />
+          {rankStats.map((stat, i) => (
+            <StatEquip key={i} rank={i + 1} data={stat} />
+          ))}
+
+          {loading && (
+            <p className="text-center text-gray-300 mt-4 animate-pulse">Chargement...</p>
+          )}
+
+          <div className="text-center mt-6">
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={loadMore}
+              className="px-6 py-2 bg-cyan-600 hover:bg-cyan-500 text-white rounded-lg shadow-md transition-all"
+            >
+              Voir plus
+            </motion.button>
+          </div>
+        </motion.div>
+      ) : (
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          className="text-center text-xl font-semibold text-white mt-20"
+        >
+          Pas encore de tournois en cours pour le moment. Revenir plus tard.
+        </motion.p>
+      )}
+    </div>
+  );
 }
 
-export function StatEquip({rang,equip,played,win,lose,draw,goalFor,goalContre,goalAverage,Point}){
-    
-    /*const goalAverage = goalFor - goalContre
-    const Point = (win * 3) + draw */
+// LIGNE DE CLASSEMENT AVEC ANIMATION
+export function StatEquip({ rank, data }) {
+  const { nom_equipe, match_joue, gagne, defaite, draw, but_pour, but_contre, diff, points } = data;
+  const badgeColors = ["bg-yellow-400", "bg-gray-400", "bg-orange-500"];
 
-
-    return (
-        <tbody>
-            <tr className='flex my-1 text-sm laptop:text-[16px] px-2'>
-                    <td className="mr-2 bg-slate-800 min-w-8 rounded-[50%] flex items-center justify-center"><p className=" text-green-600">{rang}</p></td>
-                    <td className="min-w-[100px] w-[150px] laptop:w-[300px] bg-slate-800 py-[5px] pl-3 font-semibold">{equip}</td>
-                    <td className="min-w-14 text-center text-gray-400 font-semibold  bg-slate-800 py-[5px] ">{played}</td>
-                    <td className="min-w-14 text-center text-gray-400 font-semibold  bg-slate-800 py-[5px]">{win}</td>
-                    <td className="min-w-14 text-center text-gray-400 font-semibold  bg-slate-800 py-[5px]">{lose}</td>
-                    <td className="min-w-14 text-center text-gray-400 font-semibold  bg-slate-800 py-[5px]">{draw}</td>
-                    <td className="min-w-14 text-center text-gray-400 font-semibold  bg-slate-800 py-[5px]">{goalFor}</td>
-                    <td className="min-w-14 text-center text-gray-400 font-semibold  bg-slate-800 py-[5px]">{goalContre}</td>
-                    <td className="min-w-14 text-center text-gray-400 font-semibold  bg-slate-800 py-[5px]">{goalAverage}</td>
-                    <td className="min-w-14 text-center text-gray-400 font-semibold  bg-slate-800 py-[5px]">{Point}</td>
-            </tr> 
-        </tbody>
-    )
-
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 30, scale: 0.95 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      whileHover={{ scale: 1.02, boxShadow: "0px 0px 20px rgba(0,255,255,0.3)" }}
+      transition={{ duration: 0.4 }}
+      className="flex items-center justify-between text-white bg-slate-800 rounded-xl my-2 px-5 py-3 shadow-md hover:bg-slate-700 transition-all"
+    >
+      <div
+        className={`w-12 h-12 flex items-center justify-center font-bold text-lg rounded-full mr-4 ${rank <= 3 ? badgeColors[rank - 1] : "bg-slate-700"}`}
+      >
+        {rank}
+      </div>
+      <div className="w-16 text-[14px] md:text-[16px] font-semibold">{nom_equipe}</div>
+      <div className="w-12 text-center">{match_joue}</div>
+      <div className="w-12 text-center">{gagne}</div>
+      <div className="w-12 text-center">{defaite}</div>
+      <div className="w-12 text-center">{draw}</div>
+      <div className="w-12 text-center">{but_pour}</div>
+      <div className="w-12 text-center">{but_contre}</div>
+      <div className="w-12 text-center">{diff}</div>
+      <div className="w-12 text-center font-bold">{points}</div>
+    </motion.div>
+  );
 }
+
+// EN-TÊTE DU TABLEAU
 export function Entete() {
-    return (
-    <thead className="flex text-sm laptop:text-[16px] px-2">
-        <th className="min-w-14 text-center font-bold ml-[-15px]">#</th>
-        <th className="min-w-[100px] w-[150px] laptop:w-[300px] pl-2 text-left font-bold">Equipe</th>
-        <th className="min-w-14 text-center font-bold">MJ</th>
-        <th className="min-w-14 text-center font-bold">G</th>
-        <th className="min-w-14 text-center font-bold">D</th>
-        <th className="min-w-14 text-center font-bold">N</th>
-        <th className="min-w-14 text-center font-bold">BP</th>
-        <th className="min-w-14 text-center font-bold">BC</th>
-        <th className="min-w-14 text-center font-bold">Diff.</th>
-        <th className="min-w-14 text-center font-bold">PTS</th>
-    </thead>
-    )
+  const headers = ["#", "Équipe", "MJ", "G", "D", "N", "BP", "BC", "Diff.", "PTS"];
+  return (
+    <div className="flex text-white font-bold mb-4">
+      {headers.map((h, i) => (
+        <div key={i} className={`flex-1 text-center ${i === 1 ? "text-left pl-4" : ""}`}>
+          {h}
+        </div>
+      ))}
+    </div>
+  );
 }

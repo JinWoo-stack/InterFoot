@@ -2,6 +2,7 @@ import axios from 'axios'
 import { useEffect, useState } from 'react'
 import ResultMatch from '../RankTour/ResultMatch'
 import Notif from '../Autres/Notif'
+import Entete from './Entete/Entete.jsx'
 
 export default function HuitiemeAdmin() {
 
@@ -89,6 +90,7 @@ export default function HuitiemeAdmin() {
   return (
     <div className='admin min-h-screen pt-10 flex flex-col justify-center items-center bg-white'>
       <Notif notif={notif} alert={alert} setNotif={setNotif} error={error}/>
+      <Entete />
       <h1 className='text-xl laptop:text-2xl font-bold mb-5'>Huitième de finale</h1>
       {matchHuitieme.length > 0 ?
         matchHuitieme.map((match, index) => (<>

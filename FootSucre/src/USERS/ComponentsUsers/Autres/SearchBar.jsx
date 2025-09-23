@@ -83,9 +83,9 @@ export default function SearchBar() {
 
     return (
         <>
-            <div className="relative flex gap-2 mx-auto laptop:mr-5 items-center justify-center w-[200px] mb-5">
+            <div className="relative flex gap-2 mx-auto laptop:mr-5 items-center justify-center w-[200px]">
                 <input onBlur={() => setShowSuggest(false)} onFocus={() => setErrorSearch(false)}
-                    className="px-3 py-1 text-[10px] tablet:text-sm text-white bg-black rounded-xl border-gray-500 border-[1px] w-[65%] tablet:w-full"
+                    className="px-3 py-1 text-[10px] tablet:text-sm text-gray-800 placeholder:text-gray-600 bg-white rounded-xl border-gray-500 border-[1px] w-[65%] tablet:w-full"
                     value={nomEquipe} onChange={handleNomEquipe} type="text" placeholder="Rechercher une équipe" />
                 <MagnifyingGlassIcon onClick={() => searchTeam(nomEquipe)} className="cursor-pointer hover:scale-110 w-4 h-4 tablet:w-5 tablet:h-5" />
                 {errorSearch &&
