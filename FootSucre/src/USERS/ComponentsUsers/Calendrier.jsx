@@ -14,7 +14,7 @@ export default function CalendrierPro() {
   }, []);
 
   return (
-    <div className="min-h-screen pt-[150px] bg-gradient-to-br from-green-900 via-green-900 to-green-900">
+    <div className="min-h-screen pt-[150px] bg-gradient-to-r from-[#010c06] via-[#031a0f] to-[#062513] drop-shadow-[0_0_0px_rgba(0,255,100,0.4)]">
       {/* SECTION TEXTE EN HAUT */}
       <motion.div
         initial={{ opacity: 0, y: -30 }}
@@ -97,7 +97,7 @@ function MatchCard({ match }) {
       animate={{ opacity: 1, y: 0 }}
       whileHover={{ scale: 1.02, boxShadow: "0px 0px 25px rgba(0,255,255,0.4)" }}
       transition={{ duration: 0.5 }}
-      className="flex flex-col md:flex-row items-center mt-[-60px] justify-between bg-gradient-to-r from-gray-800 via-gray-700 to-gray-800  rounded-2xl p-4 shadow-2xl w-full md:w-[700px]"
+      className="flex flex-col md:flex-row items-center mt-[-60px] justify-between bg-gradient-to-r from-[#1f4e21] via-[#031a0f] to-[#1f4e21] drop-shadow-[0_0_0px_rgba(0,255,100,0.4)]  hover:shadow-cyan-500/50  rounded-2xl p-4 shadow-2xl w-full md:w-[700px]"
     >
       {/* ÉQUIPE 1 */}
       <div className="flex flex-col items-center w-1/3">

@@ -44,7 +44,7 @@ export default function Resultats() {
   // }, []);
 
   return (
-    <div className="min-h-screen  pt-[150px]  bg-gradient-to-br from-green-900 via-green-900 to-green-900  space-y-12">
+    <div className="min-h-screen  pt-[150px]  bg-gradient-to-r from-[#010c06] via-[#031a0f] to-[#062513] drop-shadow-[0_0_0px_rgba(0,255,100,0.4)]  space-y-12">
 
       {/* TITRE */}
       <motion.div
@@ -153,7 +153,7 @@ function TimelineMatch({ data }) {
       animate={{ opacity: 1, x: 0 }}
       whileHover={{ scale: 1.03 }}
       transition={{ duration: 0.5 }}
-      className="relative bg-gradient-to-r from-slate-800 via-slate-700 to-slate-800 rounded-2xl p-6 shadow-2xl hover:shadow-cyan-500/50 w-full md:w-3/4 mx-auto"
+      className="relative bg-gradient-to-r from-[#1f4e21] via-[#031a0f] to-[#1f4e21] drop-shadow-[0_0_0px_rgba(0,255,100,0.4) rounded-2xl p-6 shadow-2xl hover:shadow-cyan-500/50 w-full md:w-3/4 mx-auto"
     >
       {/* Cercle sur la timeline */}
       <div className="absolute left-1/2 transform -translate-x-1/2 -top-4 w-8 h-8 bg-cyan-500 rounded-full shadow-lg flex items-center justify-center">

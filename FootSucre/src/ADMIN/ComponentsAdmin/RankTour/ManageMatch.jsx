@@ -31,12 +31,12 @@ export default function ManageMatch() {
     <>
       <div>
       <img className='w-[140px] h-[100px] mx-auto' src="../../public/IspmClash.png" alt="Logo de footsucré" />
-        <div className="mt-10 relative bg-white py-10 mx-10 rounded-xl border-black border-2">
+        <div className="mt-10 relative  py-10 mx-10 rounded-xl">
           <div className="text-sm laptop:text-lg flex laptop:gap-4 w-full laptop:w-[50%] mx-auto">
             {
               onglets.map((o, i) => (
                 <div key={i} className=" w-1/2 ">
-                  <div className={ongletVisible == i ? "w-40 mx-auto text-center bg-slate-800 cursor-pointer rounded-md" : "w-40 mx-auto text-center bg-slate-700 cursor-pointer hover:bg-slate-800 rounded-md"} onClick={() => handleVisible(i)} key={i} >{o}</div>
+                  <div className={ongletVisible == i ? "w-40 mb-5 mx-auto text-center bg-slate-800 cursor-pointer rounded-md" : "w-40 mx-auto text-center bg-slate-700 cursor-pointer hover:bg-slate-800 rounded-md"} onClick={() => handleVisible(i)} key={i} >{o}</div>
                 </div>
               ))
             }

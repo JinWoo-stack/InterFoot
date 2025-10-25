@@ -1,67 +1,103 @@
-import axios from 'axios'
-import { useEffect, useState } from 'react'
-import { PencilIcon, XCircleIcon } from '@heroicons/react/20/solid'
+import axios from 'axios';
+import { useEffect, useState } from 'react';
+import { PencilIcon, XCircleIcon } from '@heroicons/react/20/solid';
 
+export default function MatchCree() {
+  const [matchs, setMatchs] = useState([]);
+  const [phase, setPhase] = useState('');
+  
+  useEffect(() => {
+    fetchMatchs();
+    fetchPhase();
+  }, []);
 
-export default function Matchcreé() {
-  const [match, setMatch] = useState([])
-  useEffect(() => {
-    axios.get('http://localhost:5000/createdMatch')
-      .then(res => setMatch(res.data))
-  }, [])
-  const [edit, setEdit] = useState(false)
-  const [newDate, setNewDate] = useState('')
-  const [editActif, setEditActif] = useState(null)
-  const [phase, setPhase] = useState()
-  useEffect(() => {
+  const fetchMatchs = async () => {
     try {
-      axios.get('http://localhost:5000/getPhaseTournois')
-        .then(res => setPhase(res.data))
+      const res = await axios.get('http://localhost:5000/createdMatch');
+      setMatchs(res.data);
     } catch (error) {
-      console.log(error)
+      console.error(error);
     }
-  }, [])
-  const changeDateMatch = (id) => {
-    if (newDate) {
-      try {
-        axios.put('http://localhost:5000/changeDateMatch', { id: id, date: newDate })
-        location.reload()
-      } catch (error) {
-        console.log(error)
-      }
-    } else {
+  };
 
+  const fetchPhase = async () => {
+    try {
+      const res = await axios.get('http://localhost:5000/getPhaseTournois');
+      setPhase(res.data);
+    } catch (error) {
+      console.error(error);
     }
-  }
-  const [modif, setModif] = useState(false)
+  };
 
   return (
-    <div className='mt-20'>
-      <h1 className='text-xl laptop:text-2xl font-bold mb-5 text-center'>Matchs créée</h1>
-      {match.length > 0 ? match.map((v, i) => (
-        <>
-          <div key={i} className='relative flex flex-col justify-center items-center mx-auto laptop2:flex laptop2:flex-row laptop2:gap-5 mb-2 py-8 px-5 bg-gray-800 rounded'>
-            <div className={`absolute ${(edit && editActif === v.id_match) ? 'flex justify-center items-center bg-black/80 h-full w-full rounded-lg' : 'hidden'}`}>
-              <input onChange={(e) => setNewDate(e.target.value)} value={newDate} className='bg-white text-blue-800 font-semibold border-2 rounded mr-2' type="date" required />
-              <XCircleIcon onClick={() => setEdit(false)} className='cursor-pointer absolute right-1 top-1 w-5 h-5' />
-              <button className='text-green-700 font-bold bg-gray-400 rounded px-3 hover:bg-white' onClick={() => changeDateMatch(v.id_match)}>Terminé</button>
-            </div>
-            <button className='relative' onMouseEnter={() => { setModif(true); setEditActif(v.id_match) }} onMouseLeave={() => setModif(false)} onClick={() => { setEdit(!edit); setEditActif(v.id_match) }}><PencilIcon className='w-6 h-6 mt-[-5px] bg-black p-1 rounded-full' />
-            </button>
-            {(modif && editActif === v.id_match) && <p className='text-sm absolute top-0 right-5 laptop:top-6 laptop:-left-2 laptop:right-0'>Modifier la date</p>}
-            <div className=' text-center rounded w-24 bg-green-900 mb-2 '>{v.date_match.split('T')[0]}</div>
-            <div className='flex gap-6 mb-2'>
-              <div className=' text-center rounded w-28 bg-green-900'>{v.equipe1}</div>
-              <div>vs</div>
-              <div className=' text-center rounded w-28 bg-green-900'>{v.equipe2}</div>
-            </div>
-            <MatchScore match={v} equipe1={v.equipe1} equipe2={v.equipe2} />
-          </div>
-        </>
-      )) : <div className='font-bold text-center'>AUCUN MATCH CREER POUR L'INSTANT</div>}
+    <div className="mt-20 px-2 laptop:px-20">
+      <h1 className="text-xl laptop:text-2xl font-bold mb-5 text-center">
+        Matchs créés
+      </h1>
+      {matchs.length === 0 ? (
+        <div className="font-bold text-center">AUCUN MATCH CRÉÉ POUR L'INSTANT</div>
+      ) : (
+        matchs.map((m) => (
+          <MatchRow key={m.id_match} match={m} phase={phase} refresh={fetchMatchs} />
+        ))
+      )}
     </div>
-  )
+  );
 }
+
+// ---------------- Match Row ----------------
+const MatchRow = ({ match, phase, refresh }) => {
+  const [edit, setEdit] = useState(false);
+  const [newDate, setNewDate] = useState('');
+
+  const handleEditDate = async () => {
+    if (!newDate) return;
+    try {
+      await axios.put('http://localhost:5000/changeDateMatch', { id: match.id_match, date: newDate });
+      refresh(); // met à jour automatiquement le state
+      setEdit(false);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  return (
+    <div className="relative flex flex-col laptop:flex-row laptop:gap-5 justify-center items-center mx-auto mb-4 p-5 bg-gray-800 rounded">
+      {edit && (
+        <div className="absolute flex flex-col items-center justify-center bg-black/80 w-full h-full rounded-lg z-10 gap-2 p-2">
+          <input
+            type="date"
+            className="bg-white text-blue-800 font-semibold border-2 rounded px-2 py-1"
+            value={newDate}
+            onChange={(e) => setNewDate(e.target.value)}
+          />
+          <div className="flex gap-2">
+            <button className="bg-green-700 px-3 py-1 rounded hover:bg-green-600" onClick={handleEditDate}>
+              Terminé
+            </button>
+            <XCircleIcon className="w-5 h-5 cursor-pointer text-red-500" onClick={() => setEdit(false)} />
+          </div>
+        </div>
+      )}
+
+      <button className="absolute top-2 right-2 laptop:relative laptop:top-0 laptop:right-0" onClick={() => setEdit(!edit)}>
+        <PencilIcon className="w-6 h-6 p-1 rounded-full bg-black hover:bg-gray-700" />
+      </button>
+
+      <div className="text-center bg-green-900 rounded w-28 py-1 mb-2">{match.date_match.split('T')[0]}</div>
+
+      <div className="flex gap-6 items-center mb-2 laptop:mb-0">
+        <div className="text-center rounded bg-green-900 w-28 py-1">{match.equipe1}</div>
+        <div>vs</div>
+        <div className="text-center rounded bg-green-900 w-28 py-1">{match.equipe2}</div>
+      </div>
+
+      <MatchScore match={match} phase={phase} />
+    </div>
+  );
+};
+
+// ---------------- Match Score ----------------
 const MatchScore = ({ match, equipe1, equipe2 }) => {
   const [scroreEquipe1, setScoreEquipe1] = useState('')
   const [scroreEquipe2, setScoreEquipe2] = useState('')
@@ -185,7 +221,7 @@ const MatchScore = ({ match, equipe1, equipe2 }) => {
         console.log(error)
       }
     } else {
-      alert('Le nom du joueur que vous avez entré appartient à une autre équipe')
+      alert('Le nom du joueur que vous avez entré appartient déjà à une autre équipe')
     }
   }
   let inclus2 = false
@@ -265,4 +301,3 @@ const MatchScore = ({ match, equipe1, equipe2 }) => {
     </>
   )
 }
-

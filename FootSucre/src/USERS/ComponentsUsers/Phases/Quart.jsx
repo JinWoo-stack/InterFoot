@@ -55,7 +55,7 @@ export default function Quart() {
         transition={{ duration: 1 }}
         className="text-4xl md:text-5xl font-extrabold text-center pt-28 mb-10 drop-shadow-lg text-green-400"
       >
-        🏆 Quarts de Finale
+         Quarts de Finale
       </motion.h1>
 
       {/* Section équipes qualifiées */}

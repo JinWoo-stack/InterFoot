@@ -57,7 +57,7 @@ export default function Demi() {
         transition={{ duration: 1 }}
         className="text-4xl md:text-5xl font-extrabold text-center pt-28 mb-10 drop-shadow-lg text-green-400"
       >
-        ⚡ Demi-Finales
+         Demi-Finales
       </motion.h1>
 
       {/* Équipes qualifiées */}

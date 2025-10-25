@@ -6,6 +6,7 @@ export default function SearchBar() {
 
     const [phase, setPhase] = useState()
     const [champion, setChampion] = useState([])
+    const [bestScorer, setBestScorer] = useState([])
     useEffect(() => {
         try {
             axios.get('http://localhost:5000/getPhaseTournois')
@@ -19,7 +20,23 @@ export default function SearchBar() {
         } catch (error) {
             console.log(error)
         }
+        try {
+            axios.get('http://localhost:5000/getMeilleurButeur')
+                .then(res => setBestScorer(res.data))
+        } catch (error) {
+            console.log(error)
+        }
     }, [])
+    //Informations sur le meilleur buteur:
+    const infoBestScorer = []
+    for (let i of bestScorer) {
+        const existingScorer = infoBestScorer.find(s => s.nom_joueur === i.nom_joueur)
+        if (existingScorer) {
+            existingScorer.NombreDeBut++
+        } else {
+            infoBestScorer.push({ ...i, NombreDeBut: 1 })
+        }
+    }
     // Compter les nombres de titres attribué achaque équipe :
     const nombreDeTitre = {}
     for (let i = 0; i < champion.length; i++) {
@@ -108,7 +125,7 @@ export default function SearchBar() {
                     <div className="relative w-[90%] px-0 laptop:w-[500px] py-10 h-auto bg-black rounded-2xl mx-auto border-gray-500 border info-team">
                         <span onClick={() => setShowInfoTeam(false)} className="absolute top-1 right-1 cursor-pointer"><XCircleIcon className="w-6 h-6 text-white" /></span>
                         <h1 className="text-2xl text-center font-bold ">{nomEquipe.toUpperCase()}</h1>
-                        { nombreDeTitre[nomEquipe] && 
+                        {nombreDeTitre[nomEquipe] &&
                             <p className="my-5 text-xl font-bold text-green-800 text-center">Champion : {nombreDeTitre[nomEquipe]} fois</p>
                         }
                         {(teamInfo.matchsTerminer.length === 0 && teamInfo.matchsAVenir.length === 0) &&
@@ -196,6 +213,15 @@ export default function SearchBar() {
                                 </table>
                             </>
                             : ''}
+                        {infoBestScorer.length > 0 &&
+                            <>
+                                <hr />
+                                <h1 className="text-center font-bold text-green-800 mt-5 mb-5">Le(s) meilleur(s) buteur(s) actuel :</h1>
+                            </>
+                        }
+                        {infoBestScorer.map((b, i) => (
+                            <p className="text-white text-justify ml-12" hidden={i <= 2 ? "" : "hidden"} key={i}><span className="font-semibold">{b.nom_joueur}</span> ({b.equipe}) : {b.NombreDeBut}</p>
+                        ))}
                     </div>
                 </div>}
         </>

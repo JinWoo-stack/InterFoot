@@ -46,7 +46,7 @@ export default function Huitieme() {
         transition={{ duration: 1 }}
         className="text-4xl md:text-5xl font-extrabold text-center pt-32 mb-8 drop-shadow-lg text-green-400"
       >
-        ⚽ Huitièmes de Finale
+         Huitièmes de Finale
       </motion.h1>
 
       {/* Section équipes qualifiées */}
