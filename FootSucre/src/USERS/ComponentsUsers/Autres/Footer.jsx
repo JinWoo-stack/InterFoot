@@ -33,7 +33,7 @@ export default function Footer() {
         {/* Liens rapides */}
         <div className="flex gap-6 flex-wrap justify-center">
           <NavLink className="hover:text-lime-500 transition" to="/">Accueil</NavLink>
-          <NavLink className="hover:text-lime-500 transition" to="/phase">Phases</NavLink>
+          <NavLink className="hover:text-lime-500 transition" to="/phases">Phases</NavLink>
           <NavLink className="hover:text-lime-500 transition" to="/calendrier">Matchs</NavLink>
           <NavLink className="hover:text-lime-500 transition" to="/apropos">À propos</NavLink>
         </div>

@@ -6,6 +6,9 @@ import Calendrier from '../ComponentsUsers/Calendrier.jsx'
 import NavBar from '../Navigation/NavBar'
 import { useEffect, useRef, useState } from 'react'
 import About from '../ComponentsUsers/Autres/About.jsx'
+import Tirage from '../ComponentsUsers/Tirage.jsx'
+import Footer from '../ComponentsUsers/Autres/Footer.jsx'
+import NotFound from '../../ADMIN/NotFound.jsx'
 
 export default function UserPage() {
 
@@ -44,11 +47,13 @@ export default function UserPage() {
                     </>
                 }>
                     <Route path='/' element={<Home />} />
-                    <Route path='/phase' element={<Phases />} />
-                    <Route path='/resultat' element={<Resultats />} />
+                    <Route path='/phases' element={<><Phases /><Footer /></>} />
+                    <Route path='/resultats' element={<Resultats />} />
                     <Route path='/calendrier' element={<Calendrier />} />
+                    <Route path='/tirage' element={<Tirage />} />
                 </Route>
                 <Route path='/apropos' element={<About />} />
+                <Route path='*' element={<NotFound/>}/>
             </Routes>
         </>
     )

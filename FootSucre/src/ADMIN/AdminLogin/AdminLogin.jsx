@@ -21,7 +21,7 @@ export default function AdminLogin() {
           sessionStorage.setItem("Loggin", response.data)
           navigate('/admin/page/creation')
         }).catch(err => {
-          setL(err.response.data.error)
+          setL(err.response?.data.error)
         }
         )
 
@@ -29,9 +29,8 @@ export default function AdminLogin() {
       console.log(err)
     }
   }
-  console.log(inputUsername, inputPassword)
   return (
-    <div className='flex flex-col justify-center items-center h-screen bg-[url(bol2.jpg)] bg-cover'>
+    <div className='flex flex-col justify-center items-center h-screen bg-[url(bol2.jpg)] bg-center bg-cover bg-no-repeat'>
       <div className='w-[480px] laptop:w-[60%] my-[20px] mx-auto text-center px-8 rounded-md bg-black/70'>
       <img src="IspmClash.png" alt="Logo ISPM CLASH" className='w-28 h-24 mx-auto'/>
         <h1 className='font-bold font-mono mt-2 text-[15px] laptop:text-[20px]'>BIENVENUE ADMIN</h1> 

@@ -19,18 +19,16 @@ export default function Phases() {
         }
     }, [])
     switch (phase) {
-        case 'classement': 
-            return <div className='mt-10'><Classement /><Footer /></div>;
-        case 'huitieme' : 
-            return <div className='mt-10'><Huitieme /><Footer /></div>
-        case 'quart' : 
-            return <div className='mt-10'><Quart /><Footer /></div>
-        case 'demi' : 
-            return <div className='mt-10'><Demi /><Footer /></div>
-        case 'finale' : 
-            return <div className='mt-10'><Finale /><Footer /></div>  
-        default :
-            return <p className="text-sm text-center text-gray-800 bg-gray-500 p-4 rounded w-1/2 mx-auto tablet:text-xl tablet:mt-14 font-semibold font-sans">Pas encore de tournois en cours pour le moment. Nous vous suggerons de revenir plus tard</p>
+        case 'huitieme':
+            return <div className='mt-10'><Huitieme /></div>
+        case 'quart':
+            return <div className='mt-10'><Quart /></div>
+        case 'demi':
+            return <div className='mt-10'><Demi /></div>
+        case 'finale':
+            return <div className='mt-10'><Finale /></div>
+        default:
+            return <div className='mt-10'><Classement /></div>
     }
 }
 

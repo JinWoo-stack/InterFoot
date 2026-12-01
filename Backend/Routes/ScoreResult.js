@@ -128,7 +128,7 @@ routerGetButeur.get('/getAllButeur', (req, res) => {
         if (err) {
             console.log('AUCUN TOURNOI EN COURS')
         } else if (tournoi_id.length) {
-            const q = `SELECT nom_joueur as joueur, minute, equipe FROM buts WHERE tournoi_id = ?;`
+            const q = `SELECT nom_joueur as joueur, minute, equipe FROM buts;`
             connection.query(q, [tournoi_id[0].tournoi_id], (err, buteurs) => {
                 if (err) {
                     return res.status(500).send('ERREUR DE LA BASE DE DONNEE')
@@ -144,10 +144,10 @@ export const routerGetMeilleurButeur = express.Router()
 routerGetMeilleurButeur.get('/getMeilleurButeur', (req, res) => {
     connection.query('SELECT tournoi_id FROM tournois_id', (err, tournoi_id) => {
         if (err) {
-            console.log('AUCUN TOURNOI EN COURS')
+            console.log('AUCUN TOURNOI EN COURS') 
         } else {
             const q = `SELECT nom_joueur, equipe FROM buts WHERE tournoi_id = ?;`
-            connection.query(q, [tournoi_id[0].tournoi_id], (err, result) => {
+            connection.query(q, [tournoi_id[0]?.tournoi_id], (err, result) => {
                 if(err){
                     return res.status(500).send('Erreur lors de la recupération des buteurs')
                 } else {

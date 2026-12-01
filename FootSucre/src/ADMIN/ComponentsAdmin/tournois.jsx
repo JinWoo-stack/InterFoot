@@ -27,14 +27,13 @@ export default function ManageTournament() {
     else setLevelTab((prev) => prev.filter((lvl) => lvl !== parseInt(id)));
   };
 
-  const handleClick = async (e) => {
+  const handleClick = (e) => {
     e.preventDefault();
     try {
-      await axios.post("http://localhost:5000/selectLevel", { niveau: levelTab });
-      await axios.post("http://localhost:5000/equipeParticipante", { level: levelTab });
-      alert("✅ Niveaux enregistrés !");
+      axios.post("http://localhost:5000/selectLevel", { niveau: levelTab });
+      axios.post("http://localhost:5000/equipeParticipante", { level: levelTab }).then(res => alert(res.data));
     } catch (error) {
-      console.log(error);
+      console.log(error.message);
     }
   };
 
@@ -46,11 +45,12 @@ export default function ManageTournament() {
     }
   }, []);
 
-  const tournoiBegin = async (e) => {
+  const tournoiBegin = (e) => {
     e.preventDefault();
     try {
-      await axios.post("http://localhost:5000/classement", {});
-      alert("🏁 Le tournoi a commencé !");
+      //await axios.post("http://localhost:5000/classement", {}).then(res => alert(res.data));
+      alert('Le tournoi commence!')
+      location.reload()
       setDate({ debut: "" });
       setLevelTab([]);
     } catch (error) {

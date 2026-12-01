@@ -216,7 +216,12 @@ export default function SearchBar() {
                         {infoBestScorer.length > 0 &&
                             <>
                                 <hr />
-                                <h1 className="text-center font-bold text-green-800 mt-5 mb-5">Le(s) meilleur(s) buteur(s) actuel :</h1>
+                                {infoBestScorer.length > 1 ?
+                                    <h1 className="text-center font-bold text-green-800 mt-5 mb-5">Les meilleurs buteurs actuel :</h1>
+                                    :
+                                    <h1 className="text-center font-bold text-green-800 mt-5 mb-5">Le meilleur buteur actuel :</h1>
+
+                                }
                             </>
                         }
                         {infoBestScorer.map((b, i) => (

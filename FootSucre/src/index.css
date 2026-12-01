@@ -24,6 +24,7 @@
 body{
     background: #14532d;
     color: white;
+    position: relative;
 }
 .admin-bg{
     background-image: linear-gradient(to right, black 5%, orange 100%);

@@ -97,12 +97,12 @@ function MatchCard({ match }) {
       animate={{ opacity: 1, y: 0 }}
       whileHover={{ scale: 1.02, boxShadow: "0px 0px 25px rgba(0,255,255,0.4)" }}
       transition={{ duration: 0.5 }}
-      className="flex flex-col md:flex-row items-center mt-[-60px] justify-between bg-gradient-to-r from-[#1f4e21] via-[#031a0f] to-[#1f4e21] drop-shadow-[0_0_0px_rgba(0,255,100,0.4)]  hover:shadow-cyan-500/50  rounded-2xl p-4 shadow-2xl w-full md:w-[700px]"
+      className="flex flex-col md:flex-row items-center mt-[-60px] justify-between bg-gradient-to-r from-[#130d1f] via-[#084427] to-[#130d1f] drop-shadow-[0_0_0px_rgba(0,255,100,0.4) rounded-2xl p-6  hover:shadow-cyan-500/50  w-full md:w-[700px]"
     >
       {/* ÉQUIPE 1 */}
       <div className="flex flex-col items-center w-1/3">
-        <div className="bg-white rounded-full w-16 h-16 flex items-center justify-center font-bold text-xl text-gray-900">
-          {equipe1.charAt(0)}
+        <div className=" rounded-full w-16 h-16 flex items-center justify-center font-bold text-xl text-gray-900">
+          <img src="IspmClash.png" alt="" className=" mx-auto rounded-full shadow-lg border-4 border-orange-400 bg-black object-cover mb-3"/>
         </div>
         <p className="text-white font-semibold mt-2">{equipe1}</p>
       </div>
@@ -119,8 +119,8 @@ function MatchCard({ match }) {
 
       {/* ÉQUIPE 2 */}
       <div className="flex flex-col items-center w-1/3">
-        <div className="bg-white rounded-full w-16 h-16 flex items-center justify-center font-bold text-xl text-gray-900">
-          {equipe2.charAt(0)}
+      <div className=" rounded-full w-16 h-16 flex items-center justify-center font-bold text-xl text-gray-900">
+          <img src="IspmClash.png" alt="" className=" mx-auto rounded-full shadow-lg border-4 border-orange-400 bg-black object-cover mb-3"/>
         </div>
         <p className="text-white font-semibold mt-2">{equipe2}</p>
       </div>

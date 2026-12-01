@@ -20,7 +20,7 @@ routerRank.post('/classement', (req, res) => {
         console.log(result2[0].tournoi_id)
         result.map(v => {
         
-                const q2 = 'INSERT INTO classement(id_equipe, id_tournoi) VALUES (?);'
+                const q2 = 'INSERT INTO classement(id_tournoi) VALUES (?);'
                 connection.query(q2, [[v.equipe_id, result2[0].tournoi_id]], (err) => {
                     if(err){
                         console.log('AUCUN TOURNOI EN COURS') 
@@ -49,4 +49,24 @@ routerRank.get('/getClassement', (req, res) => {
         }
     })
     
+})
+
+export const routerCanPassToHuitieme = express.Router()
+routerCanPassToHuitieme.get('/peutPasserAuHuitieme', (req, res) => {
+    connection.query('SELECT tournoi_id FROM tournois_id', (err, tournoi_id) => {
+        if (err) {
+            console.log('AUCUN TOURNOI EN COURS')
+        } else if (tournoi_id.length == 0 || undefined) {
+            console.log('Erreur tournois_id')
+        }
+        const q1 = 'SELECT * FROM matchs WHERE status = \'A venir\' AND phases = \'classement\' AND tournoi_id = ?;'
+        connection.query(q1, [tournoi_id[0].tournoi_id], (err, result) => {
+            if (err) {
+                console.log(err)
+                return res.status(500).json({ error: 'Database error' })
+            } else {
+                return res.status(200).send(result)
+            }
+        })
+    })
 })

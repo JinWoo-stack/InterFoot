@@ -37,7 +37,7 @@ export default function Demi() {
   }, []);
 
   return (
-    <div className="relative mt-[-50px] min-h-screen bg-gradient-to-br from-gray-900 via-black to-gray-800 text-white overflow-hidden">
+    <div className="relative mt-[-50px] min-h-screen bg-gradient-to-r from-[#010c06] via-[#031a0f] to-[#062513] text-white overflow-hidden">
       {/* Décors lumineux animés */}
       <motion.div
         className="absolute top-0 left-0 w-80 h-80 bg-green-500/20 rounded-full blur-3xl"

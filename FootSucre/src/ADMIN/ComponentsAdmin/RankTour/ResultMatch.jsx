@@ -1,11 +1,11 @@
 import axios from 'axios';
 import { useEffect, useState } from 'react';
-import { PencilIcon, XCircleIcon } from '@heroicons/react/20/solid';
+import { PencilIcon, XCircleIcon, TrashIcon } from '@heroicons/react/20/solid';
 
 export default function MatchCree() {
   const [matchs, setMatchs] = useState([]);
   const [phase, setPhase] = useState('');
-  
+
   useEffect(() => {
     fetchMatchs();
     fetchPhase();
@@ -30,12 +30,12 @@ export default function MatchCree() {
   };
 
   return (
-    <div className="mt-20 px-2 laptop:px-20">
+    <div className="mt-20">
       <h1 className="text-xl laptop:text-2xl font-bold mb-5 text-center">
         Matchs créés
       </h1>
       {matchs.length === 0 ? (
-        <div className="font-bold text-center">AUCUN MATCH CRÉÉ POUR L'INSTANT</div>
+        <div className="font-bold text-center min-h-screen">AUCUN MATCH CRÉÉ POUR L'INSTANT</div>
       ) : (
         matchs.map((m) => (
           <MatchRow key={m.id_match} match={m} phase={phase} refresh={fetchMatchs} />
@@ -50,19 +50,28 @@ const MatchRow = ({ match, phase, refresh }) => {
   const [edit, setEdit] = useState(false);
   const [newDate, setNewDate] = useState('');
 
-  const handleEditDate = async () => {
+  const handleEditDate = () => {
     if (!newDate) return;
     try {
-      await axios.put('http://localhost:5000/changeDateMatch', { id: match.id_match, date: newDate });
-      refresh(); // met à jour automatiquement le state
+      axios.put('http://localhost:5000/changeDateMatch', { id: match.id_match, date: newDate });
+      location.reload() // met à jour automatiquement le state
       setEdit(false);
     } catch (error) {
       console.error(error);
     }
   };
 
+  const cancelMatch = (id) => {
+    try {
+      axios.put('http://localhost:5000/cancelMatch', { id : id })
+      location.reload()
+    } catch (error) {
+      console.log(error)
+    }
+  }
+
   return (
-    <div className="relative flex flex-col laptop:flex-row laptop:gap-5 justify-center items-center mx-auto mb-4 p-5 bg-gray-800 rounded">
+    <div className="h-auto relative flex flex-col gap-2 w-[90%] mx-auto laptop:flex-row laptop:gap-5 justify-center items-center mb-4 p-5 bg-gray-800 rounded">
       {edit && (
         <div className="absolute flex flex-col items-center justify-center bg-black/80 w-full h-full rounded-lg z-10 gap-2 p-2">
           <input
@@ -83,8 +92,11 @@ const MatchRow = ({ match, phase, refresh }) => {
       <button className="absolute top-2 right-2 laptop:relative laptop:top-0 laptop:right-0" onClick={() => setEdit(!edit)}>
         <PencilIcon className="w-6 h-6 p-1 rounded-full bg-black hover:bg-gray-700" />
       </button>
+      <button onClick={() => cancelMatch(match.id_match)}>
+        <TrashIcon className="w-6 h-6 p-1 bg-red-700 hover:bg-red-800"/>
+      </button>
 
-      <div className="text-center bg-green-900 rounded w-28 py-1 mb-2">{match.date_match.split('T')[0]}</div>
+      <div className="text-center bg-green-900 rounded w-28 py-1">{match.date_match.split('T')[0]}</div>
 
       <div className="flex gap-6 items-center mb-2 laptop:mb-0">
         <div className="text-center rounded bg-green-900 w-28 py-1">{match.equipe1}</div>
@@ -92,7 +104,7 @@ const MatchRow = ({ match, phase, refresh }) => {
         <div className="text-center rounded bg-green-900 w-28 py-1">{match.equipe2}</div>
       </div>
 
-      <MatchScore match={match} phase={phase} />
+      <MatchScore match={match} equipe1={match.equipe1} equipe2={match.equipe2} />
     </div>
   );
 };
@@ -255,16 +267,16 @@ const MatchScore = ({ match, equipe1, equipe2 }) => {
   console.log(inclus1)
 
   return (
-    <>
-      <div className='flex gap-10 laptop:mb-[10px]'>
-        <div className='flex flex-col'>
+    <div className='flex flex-col laptop:flex-row gap-2 laptop:gap-10 laptop:items-center'>
+      <div className='flex flex-col gap-2 items-center'>
+        <div className='relative flex flex-col'>
           <input className='text-black w-[100px] placeholder-black/80 px-2 text-sm rounded' type="text" placeholder='ScoreEquipe1' value={scroreEquipe1} onChange={(e) => handleScore1(e.target.value)} />
           {erreur1 && <p className='text-[10px] text-red-600 font font-semibold text-center '>Score invalide</p>}
         </div>
         {(buteurAdded1 > 0) &&
-          <div className='flex flex-col gap-1 mt-2 laptop:mt-0'>
-            <div><input className='text-black' type="text" placeholder='joueur' name='joueur' value={buteurs.joueur} onChange={handleChange} /></div>
-            <div><input className='text-black' type="text" placeholder='minute' name='minute' value={buteurs.minute} onChange={handleChange} /></div>
+          <div className='laptop2:bg-gray-600 laptop2:p-2 laptop2:rounded laptop2:absolute top-16 flex flex-col gap-1 mt-2 laptop:mt-0'>
+            <div><input className='text-black rounded px-1' type="text" placeholder='joueur' name='joueur' value={buteurs.joueur} onChange={handleChange} /></div>
+            <div><input className='text-black rounded px-1' type="text" placeholder='minute' name='minute' value={buteurs.minute} onChange={handleChange} /></div>
             <select className='text-black' name='equipe' value="" onChange={handleChange}>
               <option className='text-black' value="">Equipe</option>
               <option className='text-black' value={equipe1}>{equipe1}</option>
@@ -273,23 +285,25 @@ const MatchScore = ({ match, equipe1, equipe2 }) => {
             <div><button className='px-2 rounded bg-blue-800' onClick={AddButeur1}>Ajouter</button></div>
           </div>
         }
-        <div className='flex flex-col'>
+      </div>
+      <div className='flex flex-col gap-2 items-center'>
+        <div className='relative flex flex-col'>
           <input className='text-black w-[100px] placeholder-black/80 px-2 text-sm rounded' type="text" placeholder='ScoreEquipe2' value={scroreEquipe2} onChange={(e) => handleScore2(e.target.value)} />
           {erreur2 && <p className='text-[10px] text-red-600 font font-semibold text-center '>Score invalide</p>}
         </div>
+        {(buteurAdded2 > 0) &&
+          <div className='laptop2:bg-gray-600 laptop2:p-2 laptop2:rounded laptop2:absolute top-16 flex flex-col gap-1 mt-2 laptop:mt-0'>
+            <div><input className='text-black rounded px-1' type="text" placeholder='joueur' name='joueur' value={buteurs.joueur} onChange={handleChange} /></div>
+            <div><input className='text-black rounded px-1' type="text" placeholder='minute' name='minute' value={buteurs.minute} onChange={handleChange} /></div>
+            <select className='text-black' name='equipe' value="" onChange={handleChange}>
+              <option className='text-black' value="">Equipe</option>
+              <option className='text-black' value={equipe1}>{equipe1}</option>
+              <option className='text-black' value={equipe2}>{equipe2}</option>
+            </select>
+            <div><button className='px-2 rounded bg-blue-800' onClick={AddButeur2}>Ajouter</button></div>
+          </div>
+        }
       </div>
-      {(buteurAdded2 > 0) &&
-        <div className='flex flex-col gap-1 mt-2 laptop:mt-0'>
-          <div><input className='text-black' type="text" placeholder='joueur' name='joueur' value={buteurs.joueur} onChange={handleChange} /></div>
-          <div><input className='text-black' type="text" placeholder='minute' name='minute' value={buteurs.minute} onChange={handleChange} /></div>
-          <select className='text-black' name='equipe' value="" onChange={handleChange}>
-            <option className='text-black' value="">Equipe</option>
-            <option className='text-black' value={equipe1}>{equipe1}</option>
-            <option className='text-black' value={equipe2}>{equipe2}</option>
-          </select>
-          <div><button className='px-2 rounded bg-blue-800' onClick={AddButeur2}>Ajouter</button></div>
-        </div>
-      }
 
       {(scroreEquipe1 === scroreEquipe2 && scroreEquipe1 != '' && scroreEquipe2 != '' && phase != 'classement') &&
         <div className='flex gap-10'>
@@ -297,7 +311,7 @@ const MatchScore = ({ match, equipe1, equipe2 }) => {
           <div><input className='text-black w-[100px] mb-3 placeholder-black/80 px-2 text-sm rounded' type="text" placeholder='scoreTabEquipe2' value={scoreTabEquipe2} onChange={(e) => handleScoreTab2(e.target.value)} /></div>
         </div>
       }
-      <button className='mt-3 laptop2:mt-0 laptop:mb-[10px] bg-blue-800 px-3 rounded font-bold hover:bg-blue-700' onClick={handleResult}>Enregistrer</button>
-    </>
+      <button className='flex items-center mt-3 laptop2:mt-0 bg-blue-800 px-3 h-8 rounded font-bold hover:bg-blue-700' onClick={handleResult}>Enregistrer</button>
+    </div>
   )
 }

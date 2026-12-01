@@ -5,11 +5,11 @@ export default function NavBarAdmin({ open, toggle, restRef }) {
   const register = useNavigate();
 
   return (
-    <>
+    <div>
       {/* Bouton */}
       <Bars3Icon
         onClick={toggle}
-        className="w-10 h-10 mt-3 ml-3 text-green-500 hover:text-green-400 laptop:hidden cursor-pointer transition-all duration-300 z-50 relative"
+        className="fixed w-10 h-10 mt-3 ml-3 text-green-500 hover:text-green-400 laptop:hidden cursor-pointer transition-all duration-300 z-50 "
       />
 
       {/* Overlay pour mobile */}
@@ -24,7 +24,7 @@ export default function NavBarAdmin({ open, toggle, restRef }) {
       <div
         ref={restRef}
         className={`
-          fixed top-0 left-0 min-h-screen z-50 flex flex-col 
+          fixed top-0 left-0 max-h-screen  z-50 flex flex-col 
           w-64 bg-gradient-to-b from-[#0b1f15] via-[#0a2a19] to-[#031008]
           border-r border-green-800 shadow-[0_0_20px_rgba(0,255,100,0.1)]
           transform transition-transform duration-500 ease-in-out
@@ -47,7 +47,7 @@ export default function NavBarAdmin({ open, toggle, restRef }) {
           <h1 className="text-green-400 text-lg laptop:text-xl font-extrabold mt-3 tracking-widest drop-shadow-lg uppercase">
             Admin
           </h1>
-          <p className="text-gray-400 text-xs tracking-wide">ISPM Football</p>
+          <p className="text-gray-400 text-xs tracking-wide">ISPM Clash</p>
         </div>
 
         {/* LIENS DE NAVIGATION */}
@@ -63,7 +63,7 @@ export default function NavBarAdmin({ open, toggle, restRef }) {
               }`
             }
           >
-            ⚙️ Créer un match
+            ⚙️ Générer les matchs
           </NavLink>
 
           <NavLink
@@ -110,6 +110,6 @@ export default function NavBarAdmin({ open, toggle, restRef }) {
           <p className="text-gray-500 text-xs mt-3 italic">© 2025 ISPM | Admin</p>
         </div>
       </div>
-    </>
+    </div>
   );
 }

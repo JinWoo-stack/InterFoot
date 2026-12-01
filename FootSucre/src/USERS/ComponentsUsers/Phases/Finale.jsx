@@ -38,7 +38,7 @@ export default function Finale() {
   }, []);
 
   return (
-    <div className="relative mt-[-50px] min-h-screen bg-gradient-to-br from-gray-900 via-black to-gray-950 text-white overflow-hidden">
+    <div className="relative mt-[-50px] min-h-screen bg-gradient-to-r from-[#010c06] via-[#031a0f] to-[#062513]s text-white overflow-hidden">
       {/* Décors lumineux spéciaux */}
       <motion.div
         className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-yellow-500/10 rounded-full blur-3xl"

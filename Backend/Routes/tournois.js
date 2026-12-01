@@ -26,18 +26,16 @@ routerNiveauSelect.post('/SelectLevel', (req, res) => {
     const { niveau } = req.body
     connection.query('SELECT tournoi_id FROM tournois_id;', (err, result) => {
         if (err) {
-            console.log(err)
+            console.log(err) 
         }
         niveau.map((value) => {
             const q = `INSERT INTO niveau_select (niveau, tournoi_id) VALUES (?);`
             if (result.length != 0) {
                 connection.query(q, [[value, result[0].tournoi_id]], (err, result) => {
                     if (err) {
-                        return console.log(err)
-                    } else {
-                        res.status(200).send('Niveau selectioné')
-                    }
-                })
+                        return res.status(500).send('Erreur lors de la séléction des niveaux')
+                    } 
+                })  
             }
         });
     })
@@ -74,7 +72,7 @@ routerPhaseTournois.get('/getPhaseTournois', (req, res) => {
         if (!result.length) {
             return res.send('classement')
         } else {
-            return res.status(200).send(result[0].phases)
+            return res.status(200).send(result[0].phases) 
         }
     })
 })

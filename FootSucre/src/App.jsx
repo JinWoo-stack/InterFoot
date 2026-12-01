@@ -6,6 +6,7 @@ import ManageMatch from './ADMIN/ComponentsAdmin/RankTour/ManageMatch'
 import ResultMatch from './ADMIN/ComponentsAdmin/RankTour/ResultMatch'
 import StatsMatch from './ADMIN/ComponentsAdmin/tournois'
 import AdminRegister from './ADMIN/AdminLogin/AdminRegister'
+import NotFound from './ADMIN/NotFound'
 
 function App(){
     return <>
@@ -22,6 +23,7 @@ function App(){
                             <Route path='/admin/page/stats' element={<StatsMatch />}/>
                             <Route path='/admin/page/register' element={<AdminRegister />}/>
                         </Route>
+                        <Route path='*' element={<NotFound/>}/>
                     </Routes>
             </div>
         </BrowserRouter>

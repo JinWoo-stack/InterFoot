@@ -31,13 +31,12 @@ export default function NavBar({ open, toggle, restRef }) {
         initial={{ y: -80 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
-        className={`fixed w-full z-50 transition-all ${
-          scrolled
+        className={`fixed w-full z-100 transition-all ${scrolled
             ? "bg-gradient-to-r from-gray-900 via-black to-gray-900 shadow-lg"
             : "bg-transparent shadow-lg"
-        }`}
+          }`}
       >
-        <div className="flex justify-between items-center px-10 py-3 text-white">
+        <div className="flex justify-between items-center px-3 md:px-10 py-3 text-white">
           {/*LOGO*/}
           <motion.div
             initial={{ scale: 0.8, opacity: 0 }}
@@ -52,23 +51,24 @@ export default function NavBar({ open, toggle, restRef }) {
               src="IspmClash.png"
               alt="Logo ISPM Clash"
             />
-            <p className="font-semibold italic bg-gradient-to-r from-orange-400 via-orange-300 to-orange-500 text-transparent bg-clip-text text-xs">
-              Le terrain, seul juge des rivalités !
+            <p className="font-semibold text-center italic bg-gradient-to-r from-orange-400 via-orange-300 to-orange-500 text-transparent bg-clip-text text-xs">
+              Le terrain, seul juge des rivalités!
             </p>
           </motion.div>
 
           {/* -------- NAVIGATION -------- */}
           <motion.nav
-            className="hidden md:flex gap-8 text-sm font-medium"
+            className="hidden lg:flex gap-8 text-sm font-medium"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.3, duration: 0.8 }}
           >
             {[
               { name: "Accueil", path: "/" },
-              { name: "Phases", path: "/phase" },
-              { name: "Résultats", path: "/resultat" },
+              { name: "Phases", path: "/phases" },
+              { name: "Résultats", path: "/resultats" },
               { name: "Calendrier", path: "/calendrier" },
+              { name: "Tirage", path: "/tirage" },
             ].map((link, index) => (
               <motion.div
                 key={index}
@@ -85,10 +85,22 @@ export default function NavBar({ open, toggle, restRef }) {
             ))}
           </motion.nav>
 
+
+
           {/* -------- RIGHT SIDE (SEARCH + DARK MODE + MOBILE BTN) -------- */}
-          <div className="flex items-center gap-4">
+          <div className="lg:flex lg:flex-row lg:gap-4">
+            {/* Menu Mobile */}
+            <div className="w-full text-right mb-5">
+              <motion.button
+                whileTap={{ scale: 0.9 }}
+                className="lg:hidden text-white p-2 rounded-lg hover:bg-gray-700 transition"
+                onClick={toggle}
+              >
+                <Bars3Icon className="w-7 h-7" />
+              </motion.button>
+            </div>
             {/* SearchBar */}
-            <div className="hidden md:flex">
+            <div className="flex ">
               <SearchBar />
             </div>
 
@@ -105,14 +117,7 @@ export default function NavBar({ open, toggle, restRef }) {
               )}
             </motion.button>} */}
 
-            {/* Menu Mobile */}
-            <motion.button
-              whileTap={{ scale: 0.9 }}
-              className="md:hidden text-white p-2 rounded-lg hover:bg-gray-700 transition"
-              onClick={toggle}
-            >
-              <Bars3Icon className="w-7 h-7" />
-            </motion.button>
+
           </div>
         </div>
       </motion.div>
@@ -162,14 +167,14 @@ export default function NavBar({ open, toggle, restRef }) {
                 </NavLink>
                 <NavLink
                   onClick={toggle}
-                  to="/phase"
+                  to="/phases"
                   className="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gray-500 hover:text-black transition"
                 >
                   <ListBulletIcon className="w-5 h-5" /> Phases
                 </NavLink>
                 <NavLink
                   onClick={toggle}
-                  to="/resultat"
+                  to="/resultats"
                   className="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gray-500 hover:text-black transition"
                 >
                   <ClipboardDocumentListIcon className="w-5 h-5" /> Résultats
@@ -180,6 +185,13 @@ export default function NavBar({ open, toggle, restRef }) {
                   className="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gray-500 hover:text-black transition"
                 >
                   <CalendarDaysIcon className="w-5 h-5" /> Calendrier
+                </NavLink>
+                <NavLink
+                  onClick={toggle}
+                  to="/tirage"
+                  className="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gray-500 hover:text-black transition"
+                >
+                  <img src="tirage.png" alt="tirage" className="w-5 h-5 rounded-full bg-white" /> Tirage
                 </NavLink>
               </motion.nav>
             </div>

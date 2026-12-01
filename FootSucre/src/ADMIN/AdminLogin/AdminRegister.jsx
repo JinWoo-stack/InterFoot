@@ -15,6 +15,10 @@ export default function AdminRegister() {
     const navigate = useNavigate()
     const register = (e) => {
         e.preventDefault()
+        if(registerInfo.username === '' || registerInfo.password === ''){
+            setRegisterStatus('Il faut remplir tout les champs')
+        } else {
+
         try {
             axios.post('http://localhost:5000/register', {username : registerInfo.username, password : registerInfo.password})
             .then(res => setRegisterStatus(res.data.status))
@@ -27,19 +31,19 @@ export default function AdminRegister() {
             console.log('Erreur lors de l\'enregistrement de l\'admin')
         }
     }
+    }
     
-    console.log(registerInfo.username, registerInfo.password)
 
     return (
-        <div className='absolute top-0 bottom-0 w-full h-screen bg-zinc-900 flex flex-col justify-center items-center gap-3'>
+        <div className=' w-full h-screen bg-zinc-900 flex flex-col justify-center items-center gap-3'>
             <div className='flex flex-col gap-5 text-black justify-center items-center bg-white w-[500px] h-[300px] rounded-xl border'>
                 <p className='text-sm font-bold'>ENREGISTRER UN ADMIN</p>
                 <div><input className=' px-3 w-[300px] h-10 border-b border-black bg-transparent text-black' name='username' onChange={handleChange} type="text" placeholder='Username'/></div>
                 <div><input className=' px-3 w-[300px] h-10 border-b border-black bg-transparent text-black' name='password' onChange={handleChange} type="password" placeholder='Password'/></div>
                 <div><button className='font-semibold' onClick={register}>Sign-in</button></div>
-                {registerStatus && <p className='text-lg font-semibold text-green-700'>{registerStatus}</p>}
+                {registerStatus && <p className={registerStatus === 'success' ? 'text-lg font-semibold text-green-700' : 'text-lg font-semibold text-red-700'}>{registerStatus}</p>}
             </div>
-                <button onClick={() => navigate('/admin/page/creation')}>Revenir à la page Admin</button>
+                <button onClick={() => navigate('/admin/page/creation')} className='px-2 bg-amber-700 rounded hover:bg-amber-600'>Revenir à la page Admin</button>
         </div>
     )
 }

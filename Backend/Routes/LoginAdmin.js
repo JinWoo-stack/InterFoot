@@ -54,7 +54,7 @@ function verifyToken(req, res, next){
     if(!token) return res.sendStatus(401)
 
     jwt.verify(token, "IMPORTANT_SECRET", (err, user) => {
-        if(err) return res.sendStatus(403)
+        if(err) return res.sendStatus(403) 
         req.user = user
         next()
     })
